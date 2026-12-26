@@ -1,0 +1,2457 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Journey — Royal Chronograph &amp; Soundscape</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#080A10',
+            velvet: '#0F131E',
+            navy: '#0B1220',
+            gold: {
+              DEFAULT: '#D4AF37',
+              matte: '#B89635',
+              light: '#F3E5AB',
+              deep: '#997A1E',
+            },
+            cream: '#F8F5EC',
+          },
+          fontFamily: {
+            royal: ['"Cinzel"', '"Noto Serif JP"', 'serif'],
+            serif: ['"Noto Serif JP"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Layout & Viewport Locking */
+    html, body {
+      background-color: #0B1220;
+      color: #F8F5EC;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* Royal Velvet Radial Navy Background */
+    .bg-royal-velvet {
+      background:
+        radial-gradient(ellipse 90% 60% at 15% 5%, rgba(56, 189, 248, 0.10), transparent 55%),
+        radial-gradient(ellipse 70% 50% at 88% 95%, rgba(212, 175, 55, 0.11), transparent 55%),
+        linear-gradient(145deg, #0B1220 0%, #0F131E 50%, #162238 100%);
+    }
+
+    /* Frosted Glass Royal Card */
+    .royal-card {
+      background: linear-gradient(160deg, rgba(22, 34, 56, 0.80) 0%, rgba(13, 21, 36, 0.90) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+
+    /* Matte Antique Gold Button */
+    .btn-royal-gold {
+      background: #B89635;
+      color: #0B0F17;
+      border: 1px solid rgba(212, 188, 126, 0.45);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .btn-royal-gold:hover {
+      background: #C4A342;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.34);
+    }
+    .btn-royal-gold:active {
+      transform: translateY(0);
+    }
+
+    /* Dark Ghost Button with Gold Frame */
+    .btn-royal-ghost {
+      background: rgba(15, 23, 42, 0.78);
+      color: #F3E5AB;
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      box-shadow: inset 0 1px 0 rgba(243, 229, 171, 0.1);
+      transition: all 0.2s ease;
+    }
+    .btn-royal-ghost:hover {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: rgba(243, 229, 171, 0.75);
+      color: #FFFFFF;
+    }
+
+    /* Sidebar Navigation States */
+    .nav-active {
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.24) 0%, rgba(212, 175, 55, 0.06) 100%);
+      color: #F3E5AB;
+      border: 1px solid rgba(212, 175, 55, 0.52);
+      box-shadow: inset 0 1px 0 rgba(243, 229, 171, 0.28), 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    .nav-inactive {
+      color: #94A3B8;
+      border: 1px solid transparent;
+    }
+    .nav-inactive:hover {
+      color: #F8F5EC;
+      background: rgba(212, 175, 55, 0.07);
+      border-color: rgba(212, 175, 55, 0.18);
+    }
+
+    /* Custom Scrollbar */
+    .royal-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .royal-scroll::-webkit-scrollbar-track {
+      background: rgba(8, 10, 16, 0.5);
+    }
+    .royal-scroll::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #D4AF37, #997A1E);
+      border-radius: 9999px;
+    }
+
+    /* Matte Gold Range Slider */
+    input[type="range"].royal-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      outline: none;
+    }
+    input[type="range"].royal-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #C5A059;
+      border: 2px solid #0B1220;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+    input[type="range"].royal-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #C5A059;
+      border: 2px solid #0B1220;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+    input[type="range"].royal-slider:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    input[type="range"].royal-slider:disabled::-webkit-slider-thumb {
+      cursor: not-allowed;
+      filter: grayscale(0.7);
+    }
+
+    /* Subject Selection Buttons */
+    .tag-btn {
+      height: 40px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      background: rgba(15, 23, 42, 0.78);
+      color: #F3E5AB;
+      box-shadow: inset 0 1px 0 rgba(243, 229, 171, 0.1);
+      transition: all 0.2s ease;
+    }
+    .tag-btn:hover:not(:disabled) {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: rgba(243, 229, 171, 0.75);
+      color: #FFFFFF;
+    }
+    .tag-btn:disabled,
+    .preset-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* 3D Foreign Antique Coin Badges */
+    .coin-stage {
+      perspective: 800px;
+    }
+    .coin-3d {
+      width: 96px;
+      height: 96px;
+      border-radius: 9999px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.14s ease-out, box-shadow 0.25s ease;
+      cursor: grab;
+      background: linear-gradient(145deg, #E2E8F0 0%, #64748B 38%, #1E293B 68%, #94A3B8 100%);
+      padding: 3px;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.35),
+        0 2px 0 rgba(100, 106, 118, 0.96),
+        0 3px 0 rgba(76, 82, 94, 0.96),
+        0 4px 0 rgba(56, 61, 72, 0.96),
+        0 5px 0 rgba(38, 42, 52, 0.96),
+        0 6px 0 rgba(24, 28, 36, 0.98),
+        0 16px 30px rgba(0, 0, 0, 0.72);
+    }
+    .coin-3d:active {
+      cursor: grabbing;
+    }
+    .coin-face {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.42);
+      box-shadow:
+        inset 0 2px 6px rgba(255, 255, 255, 0.32),
+        inset 0 -4px 10px rgba(0, 0, 0, 0.72);
+    }
+    .coin-inner-rim {
+      position: absolute;
+      inset: 5px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+    }
+    .coin-specular {
+      position: absolute;
+      inset: -12%;
+      border-radius: 9999px;
+      background: linear-gradient(
+        118deg,
+        transparent 28%,
+        rgba(255, 255, 255, 0.46) 36%,
+        rgba(255, 255, 255, 0.10) 41%,
+        transparent 46%,
+        transparent 66%,
+        rgba(255, 255, 255, 0.24) 71%,
+        transparent 76%
+      );
+      pointer-events: none;
+      mix-blend-mode: overlay;
+      opacity: 0.75;
+    }
+    .coin-engraved-text {
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.32), 0 -1px 2px rgba(0, 0, 0, 0.85);
+    }
+    .metal-gold {
+      background: linear-gradient(135deg, #F5DC7E 0%, #D4AF37 22%, #7A5A0E 48%, #3B2904 64%, #E8C558 84%, #8F6914 100%);
+      color: #FFF4CC;
+    }
+    .metal-silver {
+      background: linear-gradient(135deg, #E2E8F0 0%, #94A3B8 24%, #475569 48%, #1E293B 66%, #CBD5E1 85%, #64748B 100%);
+      color: #F8FAFC;
+    }
+    .metal-bronze {
+      background: linear-gradient(135deg, #E09A63 0%, #A85D2A 24%, #572B0E 48%, #2E1506 66%, #D48B54 85%, #6E3915 100%);
+      color: #FFE4CC;
+    }
+    .metal-platinum {
+      background: linear-gradient(135deg, #CBD5E1 0%, #7C8B9E 24%, #334155 48%, #0F172A 66%, #B0BDCB 85%, #475569 100%);
+      color: #F1F5F9;
+    }
+    .metal-copper {
+      background: linear-gradient(135deg, #E38B6B 0%, #B34D2E 24%, #5C2211 48%, #301007 66%, #D67A59 85%, #7A301A 100%);
+      color: #FFE4DA;
+    }
+    .metal-obsidian {
+      background: linear-gradient(135deg, #94A3B8 0%, #334155 24%, #0F172A 48%, #020617 68%, #64748B 86%, #1E293B 100%);
+      color: #F3E5AB;
+    }
+    .coin-locked {
+      filter: grayscale(1) brightness(0.45) contrast(0.9);
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    @keyframes modalFadeUp {
+      from { opacity: 0; transform: scale(0.94) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-reveal {
+      animation: modalFadeUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Fullscreen Focus Mode Layer */
+    #fs-bg-a {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 99990;
+      background-color: #070B14;
+      background-image:
+        radial-gradient(ellipse 90% 60% at 15% 10%, rgba(56, 189, 248, 0.14), transparent 55%),
+        radial-gradient(ellipse 70% 50% at 85% 90%, rgba(212, 175, 55, 0.15), transparent 55%),
+        linear-gradient(145deg, #070B14 0%, #0E1729 50%, #142036 100%);
+      pointer-events: auto;
+    }
+    #timer-fs-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 99999;
+      background: transparent;
+      overflow-y: auto;
+    }
+    body.is-fs-active aside,
+    body.is-fs-active main {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+  </style>
+</head>
+<body class="bg-royal-velvet h-screen h-[100dvh] w-screen overflow-hidden flex flex-col md:flex-row font-sans text-cream antialiased select-none">
+
+  <!-- ==================== DESKTOP LEFT SIDEBAR ==================== -->
+  <aside class="hidden md:flex w-64 shrink-0 h-full border-r border-gold/25 bg-[#090F1C]/92 backdrop-blur-xl flex-col justify-between gap-4 p-4 z-20 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-[1px] h-full bg-gradient-to-b from-transparent via-gold/45 to-transparent pointer-events-none"></div>
+
+    <div class="flex flex-col gap-4 shrink-0">
+      <!-- Brand Emblem -->
+      <div class="flex items-center gap-3 pb-3 border-b border-gold/20">
+        <div class="w-9 h-9 rounded-full border border-gold/60 bg-gradient-to-br from-[#1A2033] to-[#080A10] flex items-center justify-center shadow-[0_0_20px_rgba(212,175,55,0.25)] shrink-0">
+          <svg viewBox="0 0 40 40" class="w-5 h-5" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="17" stroke="#D4AF37" stroke-width="0.9" opacity="0.8" />
+            <circle cx="20" cy="20" r="13.5" stroke="#F3E5AB" stroke-width="0.5" stroke-dasharray="1.5 2" />
+            <polygon points="20,3 23,17 37,20 23,23 20,37 17,23 3,20 17,17" fill="#D4AF37" />
+            <polygon points="20,9 21.6,18.4 31,20 21.6,21.6 20,31 18.4,21.6 9,20 18.4,18.4" fill="#080A10" />
+            <circle cx="20" cy="20" r="2.2" fill="#F3E5AB" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-royal text-sm font-bold tracking-[0.16em] text-gold-light leading-tight">STUDY<br/>JOURNEY</h1>
+          <p class="text-[9px] tracking-[0.26em] uppercase text-gold/75 mt-0.5">Royal Edition</p>
+        </div>
+      </div>
+
+      <!-- Primary 3-Tab Navigation -->
+      <nav class="flex flex-col gap-2" aria-label="サイドナビゲーション">
+        <button data-tab="timer" type="button" class="nav-btn nav-active w-full px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-sm font-medium transition cursor-pointer">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="10" x2="14" y1="2" y2="2"></line>
+            <line x1="12" x2="15" y1="14" y2="11"></line>
+            <circle cx="12" cy="14" r="8"></circle>
+          </svg>
+          <div class="text-left">
+            <div class="font-serif text-sm leading-none">計時器</div>
+            <div class="text-[9px] tracking-[0.2em] uppercase opacity-70 mt-1">Chronograph</div>
+          </div>
+        </button>
+
+        <button data-tab="log" type="button" class="nav-btn nav-inactive w-full px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-sm font-medium transition cursor-pointer">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <div class="text-left">
+            <div class="font-serif text-sm leading-none">日誌</div>
+            <div class="text-[9px] tracking-[0.2em] uppercase opacity-70 mt-1">Voyage Log</div>
+          </div>
+        </button>
+
+        <button data-tab="sound" type="button" class="nav-btn nav-inactive w-full px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-sm font-medium transition cursor-pointer">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path>
+          </svg>
+          <div class="text-left">
+            <div class="font-serif text-sm leading-none">音律</div>
+            <div class="text-[9px] tracking-[0.2em] uppercase opacity-70 mt-1">Soundscape</div>
+          </div>
+        </button>
+
+        <button data-tab="settings" type="button" class="nav-btn nav-inactive w-full px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-sm font-medium transition cursor-pointer">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <div class="text-left">
+            <div class="font-serif text-sm leading-none">設定</div>
+            <div class="text-[9px] tracking-[0.2em] uppercase opacity-70 mt-1">Settings</div>
+          </div>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Bottom Sidebar Sticky Note (Enhanced UI) -->
+    <div class="flex-1 min-h-0 flex flex-col justify-end">
+      <div class="royal-card rounded-2xl p-3 flex flex-col gap-2.5 h-full max-h-[340px] min-h-[180px] bg-gradient-to-b from-[#162238]/95 to-[#0B1220]/95 shadow-lg">
+        <!-- Header -->
+        <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-gold/15 shrink-0">
+          <div class="flex items-center gap-1.5 text-[11px] font-serif font-semibold tracking-wider text-gold-light">
+            <svg class="w-3.5 h-3.5 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8Z"></path>
+              <path d="M15 3v4a2 2 0 0 0 2 2h4"></path>
+            </svg>
+            <span>付箋メモ</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="sticky-note-count" class="font-mono text-[9px] text-slate-400 tabular-nums">0文字</span>
+            <button id="btn-sticky-clear" type="button" title="メモをクリア" aria-label="メモをクリア" class="hidden text-[10px] text-slate-400 hover:text-rose-300 transition cursor-pointer px-1.5 py-0.5 rounded hover:bg-rose-500/15">
+              消去
+            </button>
+          </div>
+        </div>
+
+        <!-- Textarea -->
+        <textarea
+          id="sidebar-sticky-note"
+          placeholder="・次にやること&#10;・後で調べること&#10;・気づいたメモ…"
+          class="w-full flex-1 min-h-0 resize-none rounded-xl bg-[#070B14]/70 border border-gold/15 px-3 py-2.5 text-[12.5px] text-cream placeholder:text-slate-500/90 focus:outline-none focus:border-gold/50 focus:ring-1 focus:ring-gold/25 royal-scroll leading-[1.65] tracking-wide transition select-text"
+        ></textarea>
+
+        <!-- Footer Status -->
+        <div class="flex items-center justify-between text-[9px] font-mono px-0.5 shrink-0">
+          <span id="sticky-save-indicator" class="text-slate-400 flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400/80 inline-block"></span>
+            <span>自動保存</span>
+          </span>
+          <span id="storage-status-chip" class="text-gold/75 tracking-normal">保存有効</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="flex-1 min-w-0 h-full flex flex-col overflow-hidden relative">
+    <!-- Mobile Header (Logo only) -->
+    <header class="md:hidden shrink-0 h-14 px-4 border-b border-gold/25 bg-[#090F1C]/92 backdrop-blur-xl flex items-center justify-center z-20">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-full border border-gold/60 bg-gradient-to-br from-[#1A2033] to-[#080A10] flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 40 40" class="w-4 h-4" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="17" stroke="#D4AF37" stroke-width="1" />
+            <polygon points="20,3 23,17 37,20 23,23 20,37 17,23 3,20 17,17" fill="#D4AF37" />
+            <circle cx="20" cy="20" r="2.2" fill="#F3E5AB" />
+          </svg>
+        </div>
+        <span class="font-royal text-sm font-bold tracking-[0.18em] text-gold-light">STUDY JOURNEY</span>
+      </div>
+    </header>
+
+    <!-- Tab Views Container -->
+    <div class="flex-1 min-h-0 p-3 sm:p-5 overflow-hidden">
+
+      <!-- ============ 1. CHRONOGRAPH / TIMER VIEW ============ -->
+      <section id="view-timer" class="tab-view h-full grid grid-cols-1 lg:grid-cols-12 gap-4 min-h-0 overflow-y-auto lg:overflow-hidden royal-scroll">
+        <!-- Timer Main Panel -->
+        <div class="lg:col-span-8 royal-card rounded-2xl p-4 sm:p-6 flex flex-col items-center justify-center gap-4 min-h-0">
+          <!-- Presets -->
+          <div class="flex items-center gap-2 p-1 rounded-xl bg-[#090F1C]/75 border border-gold/25 shrink-0">
+            <button data-mode="25" type="button" class="preset-btn px-4 py-2 rounded-lg text-xs font-semibold tracking-wider bg-gold/25 text-gold-light border border-gold/60 transition cursor-pointer">
+              集中 25分
+            </button>
+            <button data-mode="50" type="button" class="preset-btn px-4 py-2 rounded-lg text-xs font-medium tracking-wider text-slate-300 hover:text-gold-light transition cursor-pointer">
+              長時間 50分
+            </button>
+          </div>
+
+          <!-- Stabilized Timer Circle Container -->
+          <div class="relative aspect-square shrink-0 w-[clamp(240px,46dvh,400px)] h-[clamp(240px,46dvh,400px)] flex items-center justify-center">
+            <svg class="w-full h-full -rotate-90 drop-shadow-[0_0_24px_rgba(212,175,55,0.22)]" viewBox="0 0 260 260" aria-hidden="true">
+              <circle cx="130" cy="130" r="118" fill="none" stroke="rgba(212,175,55,0.16)" stroke-width="1.5" stroke-dasharray="2 6" />
+              <circle cx="130" cy="130" r="108" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="8" />
+              <circle id="chrono-ring" cx="130" cy="130" r="108" fill="none" stroke="#A855F7" stroke-width="8" stroke-linecap="round" stroke-dasharray="678.58" stroke-dashoffset="0" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+              <span id="timer-status-badge" class="font-royal text-xs tracking-[0.28em] uppercase text-gold font-semibold mb-2 h-4 leading-none flex items-center justify-center">Standby</span>
+              <div id="timer-display" class="font-mono text-[clamp(3rem,8.5dvh,4.75rem)] font-bold tracking-tight text-white tabular-nums leading-none">
+                25:00
+              </div>
+              <div id="timer-distance-preview" class="mt-3 font-mono text-xs tracking-[0.16em] text-gold-light border border-gold/30 bg-gold/10 px-3.5 py-1 rounded-full">
+                +25分
+              </div>
+            </div>
+          </div>
+
+          <!-- Duration Slider -->
+          <div class="w-full max-w-md space-y-1.5 shrink-0">
+            <div class="flex items-center justify-between text-[11px] font-mono text-slate-300">
+              <span>時間スライダー</span>
+              <span id="slider-label" class="text-gold-light font-semibold">25分</span>
+            </div>
+            <input id="timer-slider" type="range" min="5" max="120" step="5" value="25" class="royal-slider w-full" aria-label="学習時間スライダー" />
+          </div>
+
+          <!-- Action Buttons (Jitter-free fixed icon & label width) -->
+          <div class="flex flex-wrap items-center justify-center gap-3 w-full max-w-md shrink-0">
+            <button id="btn-timer-start" type="button" class="flex-1 min-w-[164px] h-[44px] btn-royal-gold rounded-xl px-6 text-xs font-bold tracking-[0.2em] uppercase flex items-center justify-center gap-2 cursor-pointer">
+              <svg id="btn-timer-start-svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6 3 20 12 6 21 6 3"></polygon>
+              </svg>
+              <span id="btn-timer-start-label" class="inline-block min-w-[4.5em] text-center whitespace-nowrap">開始する</span>
+            </button>
+            <button id="btn-timer-reset" type="button" class="h-[44px] btn-royal-ghost rounded-xl px-5 text-xs font-semibold tracking-[0.16em] uppercase flex items-center justify-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              <span>リセット</span>
+            </button>
+            <button id="btn-timer-fullscreen" type="button" title="全画面表示" aria-label="全画面表示" class="h-[44px] btn-royal-ghost rounded-xl px-4 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
+              <svg class="w-4 h-4 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" x2="14" y1="3" y2="10"></line>
+                <line x1="3" x2="10" y1="21" y2="14"></line>
+              </svg>
+              <span class="hidden sm:inline">全画面</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Controls Panel -->
+        <div class="lg:col-span-4 flex flex-col gap-4 min-h-0">
+          <div class="royal-card rounded-2xl p-4 sm:p-5 flex-1 min-h-0 flex flex-col justify-between gap-4 overflow-y-auto royal-scroll">
+            <div class="space-y-4">
+              <div>
+                <p class="font-royal text-[11px] tracking-[0.24em] uppercase text-gold font-semibold mb-2.5">学習分野 / Discipline</p>
+                <div id="tag-group" class="grid grid-cols-3 gap-2">
+                  <button data-tag="数学" type="button" class="tag-btn cursor-pointer">数学</button>
+                  <button data-tag="国語" type="button" class="tag-btn cursor-pointer">国語</button>
+                  <button data-tag="英語" type="button" class="tag-btn cursor-pointer">英語</button>
+                  <button data-tag="社会" type="button" class="tag-btn cursor-pointer">社会</button>
+                  <button data-tag="理科" type="button" class="tag-btn cursor-pointer">理科</button>
+                  <button data-tag="その他" type="button" class="tag-btn cursor-pointer">その他</button>
+                </div>
+              </div>
+
+              <div>
+                <label for="timer-memo" class="block font-royal text-[11px] tracking-[0.24em] uppercase text-gold font-semibold mb-2">学習メモ / Note</label>
+                <input id="timer-memo" type="text" placeholder="取り組む内容を入力（任意）" class="w-full rounded-xl bg-[#090F1C]/85 border border-gold/30 px-4 py-2.5 text-xs text-cream placeholder:text-slate-400 focus:outline-none focus:border-gold-light" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Daily Goal Card -->
+          <div class="royal-card rounded-2xl p-4 shrink-0 flex items-center justify-between gap-4">
+            <div>
+              <p class="font-royal text-[10px] tracking-[0.22em] uppercase text-gold">本日の目標</p>
+              <p class="font-mono text-2xl font-bold text-white tabular-nums mt-0.5">
+                <span id="timer-today-done">0</span><span class="text-sm text-slate-300 font-normal"> / <span id="timer-today-goal">90</span>m</span>
+              </p>
+            </div>
+            <select id="goal-select" aria-label="本日の目標時間" class="bg-[#090F1C] text-gold-light font-mono text-xs border border-gold/40 rounded-lg px-3 py-2 focus:outline-none cursor-pointer">
+              <option value="60">60分</option>
+              <option value="90" selected>90分</option>
+              <option value="120">120分</option>
+              <option value="180">180分</option>
+              <option value="240">240分</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 2. VOYAGE LOG, ANALYTICS & 3D COIN BADGES ============ -->
+      <section id="view-log" class="tab-view hidden h-full flex flex-col gap-4 min-h-0 overflow-y-auto royal-scroll pr-1 pb-2">
+        <!-- KPI Summary Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 shrink-0">
+          <div class="royal-card rounded-2xl p-4 sm:p-5 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl border border-gold/45 bg-gold/10 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-gold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <div>
+              <p class="text-[10px] tracking-[0.22em] uppercase text-gold">総学習時間</p>
+              <p id="log-kpi-mins" class="font-mono text-2xl font-bold text-white tabular-nums">0分</p>
+            </div>
+          </div>
+
+          <div class="royal-card rounded-2xl p-4 sm:p-5 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl border border-gold/45 bg-gold/10 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-gold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 12H3"></path>
+                <path d="M16 6H3"></path>
+                <path d="M16 18H3"></path>
+                <path d="m19 10-4 4"></path>
+                <path d="m15 10 4 4"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="text-[10px] tracking-[0.22em] uppercase text-gold">完了セッション数</p>
+              <p id="log-kpi-count" class="font-mono text-2xl font-bold text-gold-light tabular-nums">0回</p>
+            </div>
+          </div>
+
+          <div class="royal-card rounded-2xl p-4 sm:p-5 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl border border-gold/45 bg-gold/10 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-gold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="text-[10px] tracking-[0.22em] uppercase text-gold">連続学習記録</p>
+              <p id="log-kpi-streak" class="font-mono text-2xl font-bold text-white tabular-nums">0日連続</p>
+              <p id="log-kpi-streak-sub" class="text-[10px] text-slate-400 mt-0.5">最長記録: 0日 / 記録日数: 0日</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Log Table -->
+        <div class="royal-card rounded-2xl p-4 sm:p-5 flex flex-col min-h-[220px] shrink-0">
+          <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 pb-3 mb-2 border-b border-gold/20">
+            <h2 class="font-serif text-lg font-semibold text-cream">日誌 / 記録一覧</h2>
+          </div>
+          <div class="max-h-[260px] overflow-y-auto royal-scroll pr-1">
+            <table class="w-full text-left border-collapse">
+              <thead class="sticky top-0 bg-[#0F172A]/95 backdrop-blur text-[10px] tracking-[0.2em] uppercase text-gold border-b border-gold/25">
+                <tr>
+                  <th class="py-3 px-3 font-semibold">日時</th>
+                  <th class="py-3 px-3 font-semibold">分野</th>
+                  <th class="py-3 px-3 font-semibold hidden sm:table-cell">内容</th>
+                  <th class="py-3 px-3 font-semibold text-right">時間</th>
+                  <th class="py-3 px-2 font-semibold text-center w-10">削除</th>
+                </tr>
+              </thead>
+              <tbody id="log-tbody" class="divide-y divide-gold/10 text-xs"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Study Time Donut Chart -->
+        <div class="royal-card rounded-2xl p-4 sm:p-5 shrink-0">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-gold/20">
+            <div>
+              <p class="font-royal text-[10px] tracking-[0.24em] uppercase text-gold">Study Analytics</p>
+              <h2 class="font-serif text-lg font-semibold text-cream">勉強時間のグラフ</h2>
+            </div>
+            <span id="chart-total-label" class="font-mono text-xs text-gold-light border border-gold/35 bg-gold/10 px-3 py-1 rounded-full">合計 0分</span>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-8 py-2">
+            <div class="relative w-48 h-48 shrink-0 flex items-center justify-center">
+              <svg id="subject-donut-svg" viewBox="0 0 200 200" class="w-full h-full -rotate-90 drop-shadow-[0_0_20px_rgba(0,0,0,0.45)]"></svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                <span class="text-[10px] tracking-[0.2em] uppercase text-gold">Total</span>
+                <span id="donut-center-mins" class="font-mono text-2xl font-bold text-white tabular-nums leading-tight">0m</span>
+              </div>
+            </div>
+            <div id="subject-chart-legend" class="grid grid-cols-2 gap-x-8 gap-y-3 w-full max-w-sm"></div>
+          </div>
+        </div>
+
+        <!-- Weekly & Monthly Summary Stacked Bar Charts -->
+        <div class="royal-card rounded-2xl p-4 sm:p-5 flex flex-col gap-4 shrink-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gold/20">
+            <div>
+              <p class="font-royal text-[10px] tracking-[0.24em] uppercase text-gold">Weekly &amp; Monthly Summary</p>
+              <h2 class="font-serif text-base sm:text-lg font-semibold text-cream">1週間・1ヶ月のまとめ</h2>
+            </div>
+            <div id="summary-subject-legend" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-slate-300"></div>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+            <!-- 1 Week -->
+            <div class="rounded-xl bg-[#090F1C]/50 border border-gold/20 p-4 flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-serif text-sm sm:text-base font-semibold text-cream">1週間（直近7日間）</h3>
+                <div class="flex items-center gap-1.5 font-mono text-[10px]">
+                  <span id="weekly-total-chip" class="px-2 py-0.5 rounded-full bg-gold/10 border border-gold/35 text-gold-light">合計 0分</span>
+                  <span id="weekly-avg-chip" class="px-2 py-0.5 rounded-full bg-[#090F1C] border border-gold/25 text-slate-300">平均 0分</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-lg bg-[#090F1C]/70 border border-gold/15 py-2 px-2">
+                  <p class="text-[9px] text-slate-400 tracking-wider">学習日数</p>
+                  <p id="weekly-days-val" class="font-mono text-xs sm:text-sm font-semibold text-cream mt-0.5">0 / 7日</p>
+                </div>
+                <div class="rounded-lg bg-[#090F1C]/70 border border-gold/15 py-2 px-2">
+                  <p class="text-[9px] text-slate-400 tracking-wider">記録件数</p>
+                  <p id="weekly-count-val" class="font-mono text-xs sm:text-sm font-semibold text-cream mt-0.5">0件</p>
+                </div>
+                <div class="rounded-lg bg-[#090F1C]/70 border border-gold/15 py-2 px-2">
+                  <p class="text-[9px] text-slate-400 tracking-wider">最多分野</p>
+                  <p id="weekly-top-subject" class="font-serif text-xs sm:text-sm font-semibold text-gold-light mt-0.5 truncate">—</p>
+                </div>
+              </div>
+              <div id="weekly-bar-chart" class="flex-1 min-h-[168px] flex items-end justify-between gap-2 px-1 pt-5 pb-1"></div>
+            </div>
+
+            <!-- 1 Month -->
+            <div class="rounded-xl bg-[#090F1C]/50 border border-gold/20 p-4 flex flex-col gap-3 min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-serif text-sm sm:text-base font-semibold text-cream">1ヶ月（直近30日間）</h3>
+                <div class="flex items-center gap-1.5 font-mono text-[10px]">
+                  <span id="monthly-total-chip" class="px-2 py-0.5 rounded-full bg-gold/10 border border-gold/35 text-gold-light">合計 0分</span>
+                  <span id="monthly-avg-chip" class="px-2 py-0.5 rounded-full bg-[#090F1C] border border-gold/25 text-slate-300">平均 0分</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-lg bg-[#090F1C]/70 border border-gold/15 py-2 px-2">
+                  <p class="text-[9px] text-slate-400 tracking-wider">学習日数</p>
+                  <p id="monthly-days-val" class="font-mono text-xs sm:text-sm font-semibold text-cream mt-0.5">0 / 30日</p>
+                </div>
+                <div class="rounded-lg bg-[#090F1C]/70 border border-gold/15 py-2 px-2">
+                  <p class="text-[9px] text-slate-400 tracking-wider">記録件数</p>
+                  <p id="monthly-count-val" class="font-mono text-xs sm:text-sm font-semibold text-cream mt-0.5">0件</p>
+                </div>
+                <div class="rounded-lg bg-[#090F1C]/70 border border-gold/15 py-2 px-2">
+                  <p class="text-[9px] text-slate-400 tracking-wider">最多分野</p>
+                  <p id="monthly-top-subject" class="font-serif text-xs sm:text-sm font-semibold text-gold-light mt-0.5 truncate">—</p>
+                </div>
+              </div>
+              <div class="flex-1 flex flex-col justify-end gap-1.5 min-h-[168px] pt-5 pb-1">
+                <div id="monthly-bar-chart" class="h-[112px] w-full flex items-end justify-between gap-[2px] sm:gap-[3px] rounded-md bg-[#090F1C]/45 border border-gold/10 px-1.5 py-1"></div>
+                <div id="monthly-bar-labels" class="flex items-center justify-between font-mono text-[9px] text-slate-400 px-0.5"></div>
+                <div id="monthly-detail" class="font-mono text-[10px] text-slate-300 text-right truncate">棒に触れるかタップすると日別詳細を表示します</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Antique Coin Badges -->
+        <div class="royal-card rounded-2xl p-4 sm:p-5 shrink-0">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-gold/20">
+            <div>
+              <p class="font-royal text-[10px] tracking-[0.24em] uppercase text-gold">Mint Collection</p>
+              <h2 class="font-serif text-lg font-semibold text-cream">記念硬貨バッジ</h2>
+            </div>
+            <span id="badge-count-label" class="font-mono text-xs text-gold-light border border-gold/35 bg-gold/10 px-3 py-1 rounded-full">0 / 6 獲得</span>
+          </div>
+          <div id="badge-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- ============ 3. SOUNDSCAPE MIXER VIEW ============ -->
+      <section id="view-sound" class="tab-view hidden h-full royal-card rounded-2xl p-4 sm:p-6 flex flex-col min-h-0 overflow-y-auto royal-scroll gap-6">
+        <div class="shrink-0 flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gold/25">
+          <div>
+            <p class="font-royal text-[10px] tracking-[0.28em] uppercase text-gold font-semibold">Ambient Soundscape</p>
+            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-cream">音律・環境音ミキサー</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="ambient-status-label" class="font-mono text-xs text-gold-light border border-gold/40 bg-gold/10 px-3 py-1.5 rounded-full">停止中</span>
+            <button id="btn-ambient-stop-all" type="button" class="btn-royal-ghost rounded-xl px-4 py-2 text-xs font-semibold tracking-wider cursor-pointer flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-gold shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+              </svg>
+              <span>すべて停止</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-[#090F1C]/80 border border-gold/25 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full border border-gold/40 bg-gold/10 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-gold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-cream">マスター音量</p>
+              <p class="text-[11px] text-slate-400">複数の環境音を同時に重ねて再生できます</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 w-full sm:w-64">
+            <input id="ambient-volume" type="range" min="0" max="100" value="50" class="royal-slider flex-1" aria-label="マスター音量" />
+            <span id="ambient-volume-label" class="font-mono text-xs text-gold-light w-10 text-right tabular-nums">50%</span>
+          </div>
+        </div>
+
+        <!-- 14 Ambient Sound Cards (Rendered cleanly via JS with inline SVGs) -->
+        <div id="ambient-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- ============ 4. SETTINGS VIEW ============ -->
+      <section id="view-settings" class="tab-view hidden h-full royal-card rounded-2xl p-4 sm:p-6 flex flex-col min-h-0 overflow-y-auto royal-scroll gap-6">
+        <div class="shrink-0 flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gold/25">
+          <div>
+            <p class="font-royal text-[10px] tracking-[0.28em] uppercase text-gold font-semibold">Preferences</p>
+            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-cream">設定</h2>
+          </div>
+          <span id="settings-scale-badge" class="font-mono text-xs text-gold-light border border-gold/40 bg-gold/10 px-3 py-1.5 rounded-full">100%</span>
+        </div>
+
+        <!-- Display Scale Card -->
+        <div class="bg-[#090F1C]/80 border border-gold/25 rounded-2xl p-5 sm:p-6 space-y-5 max-w-2xl">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h3 class="font-serif text-base sm:text-lg font-semibold text-cream">画面表示サイズ（UIスケール）</h3>
+              <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                開くブラウザや画面の大きさによって表示がはみ出す場合、全体のサイズを調整してスクロールなしで全て入り切るようにできます。通常画面と全画面集中モードの両方に自動で反映・保存されます。
+              </p>
+            </div>
+          </div>
+
+          <!-- Preset Buttons -->
+          <div class="space-y-2">
+            <p class="font-royal text-[10px] tracking-[0.22em] uppercase text-gold">プリセット切り替え</p>
+            <div class="flex flex-wrap gap-2">
+              <button data-scale-preset="75" type="button" class="scale-preset-btn btn-royal-ghost rounded-xl px-4 py-2 text-xs font-mono font-semibold cursor-pointer">75%</button>
+              <button data-scale-preset="85" type="button" class="scale-preset-btn btn-royal-ghost rounded-xl px-4 py-2 text-xs font-mono font-semibold cursor-pointer">85%</button>
+              <button data-scale-preset="90" type="button" class="scale-preset-btn btn-royal-ghost rounded-xl px-4 py-2 text-xs font-mono font-semibold cursor-pointer">90%</button>
+              <button data-scale-preset="100" type="button" class="scale-preset-btn btn-royal-ghost rounded-xl px-4 py-2 text-xs font-mono font-semibold cursor-pointer">100%</button>
+              <button data-scale-preset="110" type="button" class="scale-preset-btn btn-royal-ghost rounded-xl px-4 py-2 text-xs font-mono font-semibold cursor-pointer">110%</button>
+            </div>
+          </div>
+
+          <!-- Fine Adjustment Slider -->
+          <div class="space-y-2 pt-1">
+            <div class="flex items-center justify-between text-xs font-mono">
+              <span class="text-slate-300">細かい調整（60% 〜 120%）</span>
+              <span id="ui-scale-label" class="text-gold-light font-semibold tabular-nums">100%</span>
+            </div>
+            <input id="ui-scale-slider" type="range" min="60" max="120" step="5" value="100" class="royal-slider w-full" aria-label="画面表示サイズスライダー" />
+          </div>
+
+          <!-- Reset Button -->
+          <div class="pt-2 border-t border-gold/15 flex items-center justify-end">
+            <button id="btn-ui-scale-reset" type="button" class="btn-royal-ghost rounded-xl px-4 py-2.5 text-xs font-semibold tracking-wider cursor-pointer flex items-center gap-2">
+              <svg class="w-4 h-4 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              <span>標準サイズ (100%) に戻す</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sound Effect Card -->
+        <div class="bg-[#090F1C]/80 border border-gold/25 rounded-2xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 max-w-2xl">
+          <div>
+            <h3 class="font-serif text-base sm:text-lg font-semibold text-cream">効果音</h3>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+              タイマー完了時のチャイムや、記念硬貨バッジ獲得時のサウンドをオン／オフできます。
+            </p>
+          </div>
+          <button id="btn-sound-toggle" type="button" class="btn-royal-ghost rounded-xl px-5 py-2.5 text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer shrink-0">
+            <svg id="sound-toggle-svg" class="w-4 h-4 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <span id="sound-toggle-label">効果音: ON</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="md:hidden shrink-0 h-16 px-2 border-t border-gold/25 bg-[#090F1C]/96 backdrop-blur-xl flex items-center justify-around z-20" aria-label="モバイルナビゲーション">
+      <button data-tab="timer" type="button" class="nav-btn flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl text-gold-light bg-gold/10 cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="10" x2="14" y1="2" y2="2"></line>
+          <line x1="12" x2="15" y1="14" y2="11"></line>
+          <circle cx="12" cy="14" r="8"></circle>
+        </svg>
+        <span class="text-[10px] font-medium">計時器</span>
+      </button>
+      <button data-tab="log" type="button" class="nav-btn flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl text-slate-400 cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+        </svg>
+        <span class="text-[10px] font-medium">日誌</span>
+      </button>
+      <button data-tab="sound" type="button" class="nav-btn flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl text-slate-400 cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path>
+        </svg>
+        <span class="text-[10px] font-medium">音律</span>
+      </button>
+      <button data-tab="settings" type="button" class="nav-btn flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl text-slate-400 cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span class="text-[10px] font-medium">設定</span>
+      </button>
+    </nav>
+  </main>
+
+  <!-- ==================== DELETE LOG CONFIRM MODAL ==================== -->
+  <div id="delete-confirm-modal" class="fixed inset-0 z-[10025] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="記録の削除確認">
+    <div class="modal-reveal w-full max-w-md royal-card rounded-2xl p-6 border border-gold/50 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full border border-rose-500/50 bg-rose-500/15 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 6h18"></path>
+            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-serif text-lg font-semibold text-cream">この学習記録を削除しますか？</h3>
+          <p class="text-[11px] text-slate-400">総時間・グラフも自動で再計算されます。</p>
+        </div>
+      </div>
+      <div id="delete-confirm-detail" class="rounded-xl bg-[#090F1C]/80 border border-gold/25 px-4 py-3 text-xs text-slate-200 space-y-1"></div>
+      <div class="flex items-center justify-end gap-2.5 pt-1">
+        <button id="btn-delete-cancel" type="button" class="btn-royal-ghost rounded-xl px-4 py-2.5 text-xs font-semibold cursor-pointer">キャンセル</button>
+        <button id="btn-delete-confirm" type="button" class="rounded-xl px-5 py-2.5 text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white border border-rose-400/60 transition cursor-pointer">削除する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[10060] hidden royal-card rounded-full px-5 py-2.5 text-xs text-gold-light font-medium tracking-wider border border-gold/55 shadow-2xl"></div>
+
+  <!-- ==================== FULLSCREEN FOCUS MODE BACKGROUND ==================== -->
+  <div id="fs-bg-a" class="hidden" aria-hidden="true"></div>
+
+  <!-- ==================== FULLSCREEN FOCUS MODE OVERLAY ==================== -->
+  <div id="timer-fs-overlay" class="fixed inset-0 z-[99999] hidden flex-col justify-between p-6 sm:p-10 select-none">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full border border-gold/50 bg-[#090F1C]/80 flex items-center justify-center">
+          <svg class="w-4 h-4 text-gold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
+        </div>
+        <div>
+          <p class="font-royal text-xs tracking-[0.22em] text-gold-light font-bold">FOCUS CHRONOGRAPH</p>
+          <p id="fs-subject-label" class="text-[11px] text-slate-400">学習分野: 英語</p>
+        </div>
+      </div>
+      <button id="btn-timer-fs-exit" type="button" class="btn-royal-ghost rounded-xl px-4 py-2.5 text-xs font-semibold tracking-wider flex items-center gap-2 cursor-pointer">
+        <svg class="w-4 h-4 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="4 14 10 14 10 20"></polyline>
+          <polyline points="20 10 14 10 14 4"></polyline>
+          <line x1="14" x2="21" y1="10" y2="3"></line>
+          <line x1="3" x2="10" y1="21" y2="14"></line>
+        </svg>
+        <span>全画面を終了</span>
+      </button>
+    </div>
+
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center max-w-6xl w-full mx-auto my-4">
+      <!-- Left: Stabilized Timer Circle -->
+      <div class="flex flex-col items-center justify-center gap-6">
+        <div class="relative aspect-square shrink-0 w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 flex items-center justify-center">
+          <svg class="w-full h-full -rotate-90 drop-shadow-[0_0_32px_rgba(212,175,55,0.25)]" viewBox="0 0 260 260" aria-hidden="true">
+            <circle cx="130" cy="130" r="118" fill="none" stroke="rgba(212,175,55,0.16)" stroke-width="1.5" stroke-dasharray="2 6" />
+            <circle cx="130" cy="130" r="108" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="8" />
+            <circle id="fs-chrono-ring" cx="130" cy="130" r="108" fill="none" stroke="#A855F7" stroke-width="8" stroke-linecap="round" stroke-dasharray="678.58" stroke-dashoffset="0" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+            <span id="fs-timer-status" class="font-royal text-xs tracking-[0.3em] uppercase text-gold font-semibold mb-2 h-4 leading-none flex items-center justify-center">Standby</span>
+            <div id="fs-timer-display" class="font-mono text-5xl sm:text-6xl font-bold tracking-tight text-white tabular-nums leading-none">
+              25:00
+            </div>
+            <div id="fs-timer-distance" class="mt-4 font-mono text-xs tracking-[0.16em] text-gold-light border border-gold/30 bg-gold/10 px-3.5 py-1 rounded-full">
+              +25分
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="btn-fs-start" type="button" class="min-w-[164px] h-[44px] btn-royal-gold rounded-xl px-8 text-xs font-bold tracking-[0.2em] uppercase flex items-center justify-center gap-2 cursor-pointer">
+            <svg id="btn-fs-start-svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="6 3 20 12 6 21 6 3"></polygon>
+            </svg>
+            <span id="btn-fs-start-label" class="inline-block min-w-[4.5em] text-center whitespace-nowrap">開始する</span>
+          </button>
+          <button id="btn-fs-reset" type="button" class="h-[44px] btn-royal-ghost rounded-xl px-5 text-xs font-semibold tracking-[0.16em] uppercase flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            <span>リセット</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Live Clock & Local Weather -->
+      <div class="flex flex-col items-center lg:items-start justify-center gap-6">
+        <div class="space-y-2 text-center lg:text-left">
+          <p class="font-royal text-[11px] tracking-[0.32em] uppercase text-gold">Current Time</p>
+          <div id="fs-clock-time" class="font-mono text-6xl sm:text-7xl lg:text-8xl font-bold text-white tracking-tight tabular-nums leading-none drop-shadow">
+            --:--:--
+          </div>
+          <p id="fs-clock-date" class="font-serif text-base sm:text-lg text-slate-300 tracking-wider">
+            ----年--月--日（-）
+          </p>
+        </div>
+
+        <div class="flex items-center gap-5 w-full max-w-md py-2">
+          <div id="fs-weather-icon-wrap" class="flex items-center justify-center shrink-0">
+            <svg class="w-14 h-14 text-gold-light drop-shadow-[0_0_14px_rgba(243,229,171,0.38)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="M20 12h2"></path><path d="m19.07 4.93-1.41 1.41"></path><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"></path><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"></path>
+            </svg>
+          </div>
+          <div>
+            <p id="fs-weather-temp" class="font-mono text-4xl font-bold text-white tabular-nums tracking-tight leading-none">--°C</p>
+            <p id="fs-weather-sub" class="text-xs font-mono text-slate-400 mt-1.5">湿度 --%</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center text-[10px] font-mono tracking-[0.24em] uppercase text-slate-500">
+      Study Journey — Royal Chronograph
+    </div>
+  </div>
+
+  <script>
+    /* ==================== CONSTANTS & CONFIGURATION ==================== */
+    const STORAGE_KEY = 'study_journey_chronograph_v1';
+    const IDB_NAME = 'study_journey_vault_db';
+    const IDB_STORE = 'kv';
+    const IDB_KEY = 'chronograph_state_v1';
+    const STICKY_NOTE_KEY = 'study_journey_sticky_note_v1';
+    const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+    const VALID_TABS = ['timer', 'log', 'sound', 'settings'];
+    const RING_CIRC = 2 * Math.PI * 108;
+
+    const SUBJECT_STYLES = {
+      '数学': { hex: '#3B82F6', bg: 'rgba(59,130,246,0.22)', border: 'rgba(96,165,250,0.75)', text: '#93C5FD' },
+      '国語': { hex: '#F43F5E', bg: 'rgba(244,63,94,0.22)', border: 'rgba(251,113,133,0.75)', text: '#FDA4AF' },
+      '英語': { hex: '#A855F7', bg: 'rgba(168,85,247,0.22)', border: 'rgba(192,132,252,0.75)', text: '#D8B4FE' },
+      '社会': { hex: '#F59E0B', bg: 'rgba(245,158,11,0.22)', border: 'rgba(251,191,36,0.75)', text: '#FCD34D' },
+      '理科': { hex: '#10B981', bg: 'rgba(16,185,129,0.22)', border: 'rgba(52,211,153,0.75)', text: '#6EE7B7' },
+      'その他': { hex: '#06B6D4', bg: 'rgba(6,182,212,0.22)', border: 'rgba(34,211,238,0.75)', text: '#67E8F9' },
+    };
+    const SUBJECT_ORDER = Object.keys(SUBJECT_STYLES);
+
+    /* 6 Study-based 3D Coin Badges */
+    const ACHIEVEMENTS = [
+      { id: 'coin-first', title: '初陣の銅貨', desc: '初回セッション完了', metal: 'metal-copper', numeral: 'I', motto: 'INITIUM', check: (s) => s.logCount >= 1 },
+      { id: 'coin-bronze', title: '勤勉の青銅貨', desc: '累計 600分 学習', metal: 'metal-bronze', numeral: 'X', motto: 'DILIGENTIA', check: (s) => s.totalMins >= 600 },
+      { id: 'coin-poly', title: '博学の白金貨', desc: '全6分野を各1回以上', metal: 'metal-platinum', numeral: 'VI', motto: 'SAPIENTIA', check: () => new Set(state.logs.map(l => l.tag)).size >= 6 },
+      { id: 'coin-silver', title: '継続の銀貨', desc: '3日連続学習', metal: 'metal-silver', numeral: 'III', motto: 'CONSTANTIA', check: (s) => s.longestStreak >= 3 },
+      { id: 'coin-gold', title: '不屈の金貨', desc: '7日連続学習', metal: 'metal-gold', numeral: 'VII', motto: 'VICTORIA', check: (s) => s.longestStreak >= 7 },
+      { id: 'coin-grand', title: '覇者の黒銀貨', desc: '累計 6,000分 学習', metal: 'metal-obsidian', numeral: 'C', motto: 'GLORIA', check: (s) => s.totalMins >= 6000 },
+    ];
+
+    /* Inline SVG Paths (Zero external icon CDN) */
+    const PLAY_SVG_INNER = '<polygon points="6 3 20 12 6 21 6 3"></polygon>';
+    const PAUSE_SVG_INNER = '<rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect>';
+    const VOL_ON_SVG_INNER = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>';
+    const VOL_OFF_SVG_INNER = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="22" x2="16" y1="9" y2="15"></line><line x1="16" x2="22" y1="9" y2="15"></line>';
+    const TRASH_SVG = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>';
+
+    const DEFAULT_STATE = {
+      activeTab: 'timer',
+      dailyGoal: 90,
+      selectedTag: '英語',
+      mode: '25',
+      totalSeconds: 25 * 60,
+      remainingSeconds: 25 * 60,
+      soundEnabled: true,
+      uiScale: 100,
+      unlockedBadges: [],
+      updatedAt: 0,
+      logs: [],
+    };
+
+    /* ==================== DUAL PERSISTENCE (localStorage + IndexedDB) ==================== */
+    let hasLocalStorageData = false;
+    let idbReady = false;
+
+    function openAppDB() {
+      return new Promise((resolve) => {
+        try {
+          if (!('indexedDB' in window)) return resolve(null);
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+          req.onblocked = () => resolve(null);
+        } catch (_e) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function writeIDBState(payload) {
+      const db = await openAppDB();
+      if (!db) return false;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(payload, IDB_KEY);
+          tx.oncomplete = () => {
+            idbReady = true;
+            updateStorageStatusChip();
+            resolve(true);
+          };
+          tx.onerror = () => resolve(false);
+        } catch (_e) {
+          resolve(false);
+        }
+      });
+    }
+
+    async function readIDBState() {
+      const db = await openAppDB();
+      if (!db) return null;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+          req.onsuccess = () => {
+            idbReady = true;
+            updateStorageStatusChip();
+            resolve(req.result || null);
+          };
+          req.onerror = () => resolve(null);
+        } catch (_e) {
+          resolve(null);
+        }
+      });
+    }
+
+    function updateStorageStatusChip() {
+      const chip = document.getElementById('storage-status-chip');
+      if (!chip) return;
+      if (hasLocalStorageData && idbReady) {
+        chip.textContent = '二重保護: ON';
+      } else if (hasLocalStorageData || idbReady) {
+        chip.textContent = '保存有効';
+      } else {
+        chip.textContent = 'メモリ動作';
+      }
+    }
+
+    function isValidLogEntry(entry) {
+      return Boolean(
+        entry &&
+        typeof entry.date === 'string' &&
+        typeof entry.tag === 'string' &&
+        Number.isFinite(Number(entry.minutes)) &&
+        Number(entry.minutes) > 0
+      );
+    }
+
+    function normalizeStateObject(raw) {
+      const obj = raw && typeof raw === 'object' ? raw : {};
+      const validLogs = Array.isArray(obj.logs) ? obj.logs.filter(isValidLogEntry) : [];
+      const dailyGoal = Number(obj.dailyGoal) || DEFAULT_STATE.dailyGoal;
+      const mode = obj.mode ? String(obj.mode) : DEFAULT_STATE.mode;
+      const totalSeconds = Number.isFinite(Number(obj.totalSeconds)) && Number(obj.totalSeconds) > 0
+        ? Number(obj.totalSeconds)
+        : (Number(mode) || 25) * 60;
+      const remainingSeconds = Number.isFinite(Number(obj.remainingSeconds)) && Number(obj.remainingSeconds) >= 0
+        ? Number(obj.remainingSeconds)
+        : totalSeconds;
+      const activeTab = VALID_TABS.includes(obj.activeTab) ? obj.activeTab : DEFAULT_STATE.activeTab;
+      const rawScale = Number(obj.uiScale);
+      const uiScale = Number.isFinite(rawScale) ? Math.min(120, Math.max(60, Math.round(rawScale / 5) * 5)) : DEFAULT_STATE.uiScale;
+
+      return {
+        ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+        activeTab,
+        dailyGoal,
+        selectedTag: SUBJECT_STYLES[obj.selectedTag] ? obj.selectedTag : DEFAULT_STATE.selectedTag,
+        mode,
+        totalSeconds,
+        remainingSeconds,
+        soundEnabled: obj.soundEnabled !== undefined ? Boolean(obj.soundEnabled) : true,
+        uiScale,
+        unlockedBadges: Array.isArray(obj.unlockedBadges) ? obj.unlockedBadges : [],
+        updatedAt: Number(obj.updatedAt) || 0,
+        logs: validLogs,
+      };
+    }
+
+    function loadPersistedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          hasLocalStorageData = false;
+          return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+        hasLocalStorageData = true;
+        return normalizeStateObject(JSON.parse(raw));
+      } catch (_e) {
+        hasLocalStorageData = false;
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function getSavableState() {
+      const { isRunning, rafId, endTimeMs, ...savable } = state;
+      return savable;
+    }
+
+    function persistState() {
+      state.updatedAt = Date.now();
+      const savable = getSavableState();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savable));
+        hasLocalStorageData = true;
+      } catch (_e) {}
+      writeIDBState(savable);
+      updateStorageStatusChip();
+    }
+
+    async function hydrateFromIDBIfNeeded() {
+      try {
+        if (navigator.storage && typeof navigator.storage.persist === 'function') {
+          navigator.storage.persist().catch(() => {});
+        }
+      } catch (_e) {}
+
+      const idbData = await readIDBState();
+      if (!idbData) {
+        if (hasLocalStorageData) writeIDBState(getSavableState());
+        return;
+      }
+
+      const idbTs = Number(idbData.updatedAt || 0);
+      const localTs = Number(state.updatedAt || 0);
+      if (!hasLocalStorageData || idbTs > localTs) {
+        Object.assign(state, normalizeStateObject(idbData));
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(getSavableState()));
+          hasLocalStorageData = true;
+        } catch (_e) {}
+        document.getElementById('goal-select').value = String(state.dailyGoal);
+        syncSoundToggleUI();
+        applyUiScale(state.uiScale);
+        renderAll();
+        showToast('IndexedDBから学習データを復元しました');
+      }
+    }
+
+    const state = {
+      ...loadPersistedState(),
+      isRunning: false,
+      rafId: null,
+      endTimeMs: 0,
+    };
+
+    /* ==================== DATE, STREAK & ESCAPE HELPERS ==================== */
+    function formatDotDate(d) {
+      return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function todayDot() {
+      return formatDotDate(new Date());
+    }
+
+    function timeNow() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function parseDateUTC(str) {
+      if (!str || typeof str !== 'string') return NaN;
+      const parts = str.split('.').map(Number);
+      if (parts.length !== 3 || parts.some(n => !Number.isFinite(n))) return NaN;
+      return Date.UTC(parts[0], parts[1] - 1, parts[2]);
+    }
+
+    function todayUTC() {
+      const d = new Date();
+      return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+    }
+
+    function computeStreaks(logs) {
+      const uniqueDates = [...new Set(logs.map(l => l.date).filter(d => Number.isFinite(parseDateUTC(d))))].sort();
+      if (uniqueDates.length === 0) {
+        return { currentStreak: 0, longestStreak: 0, loggedDays: 0 };
+      }
+
+      let longestStreak = 1;
+      let run = 1;
+      for (let i = 1; i < uniqueDates.length; i++) {
+        const diffDays = Math.round((parseDateUTC(uniqueDates[i]) - parseDateUTC(uniqueDates[i - 1])) / 86400000);
+        if (diffDays === 1) {
+          run++;
+          if (run > longestStreak) longestStreak = run;
+        } else if (diffDays > 1) {
+          run = 1;
+        }
+      }
+
+      let currentStreak = 0;
+      const todayMs = todayUTC();
+      const lastDateMs = parseDateUTC(uniqueDates[uniqueDates.length - 1]);
+      const daysSinceLast = Math.round((todayMs - lastDateMs) / 86400000);
+
+      if (daysSinceLast >= 0 && daysSinceLast <= 1) {
+        currentStreak = 1;
+        for (let i = uniqueDates.length - 1; i > 0; i--) {
+          const diffDays = Math.round((parseDateUTC(uniqueDates[i]) - parseDateUTC(uniqueDates[i - 1])) / 86400000);
+          if (diffDays === 1) currentStreak++;
+          else break;
+        }
+      }
+
+      return { currentStreak, longestStreak, loggedDays: uniqueDates.length };
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[<>&'"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&#39;', '"': '&quot;' }[c]));
+    }
+
+    /* ==================== WEB AUDIO API SOUND EFFECTS ==================== */
+    let audioCtx = null;
+    function getAudioCtx() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      } catch (_e) {
+        return null;
+      }
+    }
+
+    function playCompletionBell() {
+      if (!state.soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const chimeNotes = [
+        { freq: 587.33, delay: 0, dur: 1.5, vol: 0.16 },
+        { freq: 880.00, delay: 0.18, dur: 1.7, vol: 0.14 },
+      ];
+      chimeNotes.forEach(({ freq, delay, dur, vol }) => {
+        const t = now + delay;
+        const fund = ctx.createOscillator();
+        const fundGain = ctx.createGain();
+        fund.type = 'sine';
+        fund.frequency.setValueAtTime(freq, t);
+        fundGain.gain.setValueAtTime(0.0001, t);
+        fundGain.gain.linearRampToValueAtTime(vol, t + 0.02);
+        fundGain.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+        fund.connect(fundGain);
+        fundGain.connect(ctx.destination);
+        fund.start(t);
+        fund.stop(t + dur + 0.05);
+
+        const over = ctx.createOscillator();
+        const overGain = ctx.createGain();
+        over.type = 'triangle';
+        over.frequency.setValueAtTime(freq * 2, t);
+        overGain.gain.setValueAtTime(0.0001, t);
+        overGain.gain.linearRampToValueAtTime(vol * 0.25, t + 0.015);
+        overGain.gain.exponentialRampToValueAtTime(0.0005, t + dur * 0.55);
+        over.connect(overGain);
+        overGain.connect(ctx.destination);
+        over.start(t);
+        over.stop(t + dur * 0.6);
+      });
+    }
+
+    function playCoinUnlockSound() {
+      if (!state.soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [1567.98, 2093.0, 2637.02].forEach((f, idx) => {
+        const t = now + idx * 0.065;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, t);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.22, t + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.55);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.58);
+      });
+    }
+
+    /* ==================== STATS & UI SYNCHRONIZATION ==================== */
+    function getStats() {
+      const today = todayDot();
+      const totalMins = state.logs.reduce((s, l) => s + Number(l.minutes || 0), 0);
+      const todayMins = state.logs.filter(l => l.date === today).reduce((s, l) => s + Number(l.minutes || 0), 0);
+      const streaks = computeStreaks(state.logs);
+      return { totalMins, todayMins, logCount: state.logs.length, ...streaks };
+    }
+
+    function syncSoundToggleUI() {
+      const label = document.getElementById('sound-toggle-label');
+      if (label) label.textContent = `効果音: ${state.soundEnabled ? 'ON' : 'OFF'}`;
+      const svg = document.getElementById('sound-toggle-svg');
+      if (svg) svg.innerHTML = state.soundEnabled ? VOL_ON_SVG_INNER : VOL_OFF_SVG_INNER;
+    }
+
+    function syncTagButtons() {
+      const style = SUBJECT_STYLES[state.selectedTag] || SUBJECT_STYLES['英語'];
+      const ring = document.getElementById('chrono-ring');
+      if (ring) ring.setAttribute('stroke', style.hex);
+      const fsRing = document.getElementById('fs-chrono-ring');
+      if (fsRing) fsRing.setAttribute('stroke', style.hex);
+      const fsSubj = document.getElementById('fs-subject-label');
+      if (fsSubj) fsSubj.textContent = `学習分野: ${state.selectedTag}`;
+
+      document.querySelectorAll('.tag-btn').forEach(t => {
+        const st = SUBJECT_STYLES[t.dataset.tag] || SUBJECT_STYLES['その他'];
+        const active = t.dataset.tag === state.selectedTag;
+        if (active) {
+          t.style.background = st.bg;
+          t.style.borderColor = st.border;
+          t.style.color = st.text;
+          t.style.fontWeight = '600';
+          t.style.boxShadow = `0 0 12px ${st.bg}, inset 0 1px 0 rgba(255,255,255,0.18)`;
+        } else {
+          t.style.background = 'rgba(15, 23, 42, 0.78)';
+          t.style.borderColor = 'rgba(212, 175, 55, 0.36)';
+          t.style.color = '#F3E5AB';
+          t.style.fontWeight = '500';
+          t.style.boxShadow = 'inset 0 1px 0 rgba(243, 229, 171, 0.1)';
+        }
+      });
+    }
+
+    function applyUiScale(val) {
+      const num = Number(val);
+      const clamped = Number.isFinite(num) ? Math.min(120, Math.max(60, Math.round(num / 5) * 5)) : 100;
+      state.uiScale = clamped;
+      const scale = clamped / 100;
+      const aside = document.querySelector('aside');
+      const main = document.querySelector('main');
+      const fsOverlay = document.getElementById('timer-fs-overlay');
+
+      // 個別のzoomをリセットし、ルート(documentElement/body)全体に対してスケールを適用
+      if (aside) aside.style.zoom = '';
+      if (main) main.style.zoom = '';
+      if (fsOverlay) fsOverlay.style.zoom = '';
+
+      if (clamped === 100) {
+        document.body.style.transform = '';
+        document.body.style.transformOrigin = '';
+        document.body.style.width = '';
+        document.body.style.height = '';
+        document.documentElement.style.fontSize = '';
+      } else {
+        // プロジェクト全体（レイアウト・文字・SVG・余白すべて）を均一に拡大縮小しつつ、画面幅・高さにピッタリ収める
+        document.body.style.transform = `scale(${scale})`;
+        document.body.style.transformOrigin = 'top left';
+        document.body.style.width = `${(100 / scale).toFixed(4)}vw`;
+        document.body.style.height = `${(100 / scale).toFixed(4)}dvh`;
+        document.documentElement.style.fontSize = '';
+      }
+
+      const slider = document.getElementById('ui-scale-slider');
+      if (slider) slider.value = String(clamped);
+      const label = document.getElementById('ui-scale-label');
+      if (label) label.textContent = `${clamped}%`;
+      const badge = document.getElementById('settings-scale-badge');
+      if (badge) badge.textContent = `${clamped}%`;
+
+      document.querySelectorAll('.scale-preset-btn').forEach(btn => {
+        const active = Number(btn.dataset.scalePreset) === clamped;
+        btn.className = active
+          ? 'scale-preset-btn rounded-xl px-4 py-2 text-xs font-mono font-semibold bg-gold/25 text-gold-light border border-gold/60 transition cursor-pointer'
+          : 'scale-preset-btn btn-royal-ghost rounded-xl px-4 py-2 text-xs font-mono font-semibold cursor-pointer';
+      });
+    }
+
+    function setControlsDisabled(disabled) {
+      const slider = document.getElementById('timer-slider');
+      if (slider) slider.disabled = disabled;
+      document.querySelectorAll('.preset-btn').forEach(b => { b.disabled = disabled; });
+      document.querySelectorAll('.tag-btn').forEach(b => { b.disabled = disabled; });
+    }
+
+    /* ==================== 3D COIN BADGES ==================== */
+    function checkAndRenderBadges(stats) {
+      let newlyUnlocked = false;
+      ACHIEVEMENTS.forEach(b => {
+        if (b.check(stats) && !state.unlockedBadges.includes(b.id)) {
+          state.unlockedBadges.push(b.id);
+          newlyUnlocked = true;
+        }
+      });
+      if (newlyUnlocked) {
+        playCoinUnlockSound();
+        showToast('新しい記念硬貨バッジを獲得しました！');
+        persistState();
+      }
+
+      const grid = document.getElementById('badge-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      document.getElementById('badge-count-label').textContent = `${state.unlockedBadges.length} / ${ACHIEVEMENTS.length} 獲得`;
+
+      ACHIEVEMENTS.forEach(b => {
+        const unlocked = state.unlockedBadges.includes(b.id);
+        const wrap = document.createElement('div');
+        wrap.className = 'flex flex-col items-center text-center gap-2 p-2';
+        wrap.innerHTML = `
+          <div class="coin-stage">
+            <div class="coin-3d ${unlocked ? '' : 'coin-locked'}" data-coin="${b.id}">
+              <div class="coin-face ${b.metal}">
+                <div class="coin-inner-rim"></div>
+                <span class="font-royal text-[7px] tracking-[0.22em] font-bold coin-engraved-text opacity-90">${b.motto}</span>
+                <span class="font-royal text-2xl font-extrabold leading-none my-0.5 coin-engraved-text">${b.numeral}</span>
+                <span class="font-mono text-[7px] tracking-widest font-bold coin-engraved-text opacity-90">★ MMXXVI ★</span>
+                <div class="coin-specular"></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="font-serif text-xs font-semibold ${unlocked ? 'text-cream' : 'text-slate-400'}">${b.title}</p>
+            <p class="text-[10px] text-slate-400 mt-0.5">${b.desc}</p>
+          </div>
+        `;
+
+        if (unlocked) {
+          const coinEl = wrap.querySelector('.coin-3d');
+          let dragging = false, startX = 0, startY = 0;
+          coinEl.addEventListener('pointerdown', (e) => {
+            dragging = true;
+            startX = e.clientX;
+            startY = e.clientY;
+            try { coinEl.setPointerCapture(e.pointerId); } catch (_err) {}
+          });
+          coinEl.addEventListener('pointermove', (e) => {
+            if (!dragging) return;
+            const rotY = Math.max(-45, Math.min(45, (e.clientX - startX) * 0.6));
+            const rotX = Math.max(-45, Math.min(45, -(e.clientY - startY) * 0.6));
+            coinEl.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.06)`;
+          });
+          const resetCoin = () => {
+            dragging = false;
+            coinEl.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+          };
+          coinEl.addEventListener('pointerup', resetCoin);
+          coinEl.addEventListener('pointercancel', resetCoin);
+        }
+
+        grid.appendChild(wrap);
+      });
+    }
+
+    /* ==================== WEEKLY & MONTHLY STACKED BAR CHARTS ==================== */
+    function buildDailyTotalsMap() {
+      const map = {};
+      state.logs.forEach(l => {
+        if (!l || !l.date) return;
+        if (!map[l.date]) map[l.date] = { mins: 0, count: 0, bySubject: {} };
+        const mVal = Number(l.minutes || 0);
+        const tag = SUBJECT_STYLES[l.tag] ? l.tag : 'その他';
+        map[l.date].mins += mVal;
+        map[l.date].count += 1;
+        map[l.date].bySubject[tag] = (map[l.date].bySubject[tag] || 0) + mVal;
+      });
+      return map;
+    }
+
+    function buildStackedBarSegmentsHtml(bySubject, totalMins) {
+      if (!totalMins || totalMins <= 0) return '';
+      return SUBJECT_ORDER
+        .filter(tag => (bySubject[tag] || 0) > 0)
+        .map(tag => {
+          const segPct = (bySubject[tag] / totalMins) * 100;
+          return `<span class="block w-full shrink-0" style="height:${segPct.toFixed(3)}%;background-color:${SUBJECT_STYLES[tag].hex};"></span>`;
+        })
+        .join('');
+    }
+
+    function formatSubjectBreakdownText(bySubject) {
+      return SUBJECT_ORDER
+        .filter(tag => (bySubject[tag] || 0) > 0)
+        .map(tag => `${tag} ${bySubject[tag]}分`)
+        .join('・');
+    }
+
+    function renderWeeklyAndMonthlySummary() {
+      const dailyMap = buildDailyTotalsMap();
+      const now = new Date();
+
+      const legendEl = document.getElementById('summary-subject-legend');
+      if (legendEl) {
+        legendEl.innerHTML = SUBJECT_ORDER.map(tag =>
+          `<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-[2px] shrink-0" style="background-color:${SUBJECT_STYLES[tag].hex};"></span><span>${escapeHtml(tag)}</span></span>`
+        ).join('');
+      }
+
+      const findTopSubject = (map) => {
+        let bestTag = '—';
+        let bestMins = 0;
+        Object.keys(map).forEach(tag => {
+          if (map[tag] > bestMins) {
+            bestMins = map[tag];
+            bestTag = tag;
+          }
+        });
+        return bestTag;
+      };
+
+      // 7-day data
+      const days = [];
+      let weekTotal = 0;
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+        const key = formatDotDate(d);
+        const entry = dailyMap[key];
+        const mins = entry ? entry.mins : 0;
+        weekTotal += mins;
+        days.push({
+          key,
+          label: `${d.getMonth() + 1}/${d.getDate()}`,
+          wd: WEEKDAYS[d.getDay()],
+          mins,
+          count: entry ? entry.count : 0,
+          bySubject: entry ? entry.bySubject : {},
+          isToday: i === 0,
+        });
+      }
+
+      // 30-day data
+      const days30 = [];
+      let monthTotal = 0;
+      for (let i = 29; i >= 0; i--) {
+        const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+        const key = formatDotDate(d);
+        const entry = dailyMap[key];
+        const mins = entry ? entry.mins : 0;
+        monthTotal += mins;
+        days30.push({
+          key,
+          label: `${d.getMonth() + 1}/${d.getDate()}`,
+          wd: WEEKDAYS[d.getDay()],
+          mins,
+          count: entry ? entry.count : 0,
+          bySubject: entry ? entry.bySubject : {},
+          isToday: i === 0,
+        });
+      }
+
+      const weekKeySet = new Set(days.map(x => x.key));
+      const monthKeySet = new Set(days30.map(x => x.key));
+      const weekSubjectMap = {};
+      const monthSubjectMap = {};
+      let weekCount = 0;
+      let monthCount = 0;
+
+      state.logs.forEach(l => {
+        if (!l || !l.date) return;
+        const mVal = Number(l.minutes || 0);
+        const tag = SUBJECT_STYLES[l.tag] ? l.tag : 'その他';
+        if (weekKeySet.has(l.date)) {
+          weekSubjectMap[tag] = (weekSubjectMap[tag] || 0) + mVal;
+          weekCount += 1;
+        }
+        if (monthKeySet.has(l.date)) {
+          monthSubjectMap[tag] = (monthSubjectMap[tag] || 0) + mVal;
+          monthCount += 1;
+        }
+      });
+
+      const weekMax = Math.max(60, Math.ceil(Math.max(...days.map(x => x.mins), 0) / 30) * 30);
+      document.getElementById('weekly-total-chip').textContent = `合計 ${weekTotal}分`;
+      document.getElementById('weekly-avg-chip').textContent = `平均 ${Math.round(weekTotal / 7)}分`;
+      document.getElementById('weekly-days-val').textContent = `${days.filter(x => x.mins > 0).length} / 7日`;
+      document.getElementById('weekly-count-val').textContent = `${weekCount}件`;
+      document.getElementById('weekly-top-subject').textContent = findTopSubject(weekSubjectMap);
+
+      const barWrap = document.getElementById('weekly-bar-chart');
+      barWrap.innerHTML = '';
+      days.forEach(day => {
+        const hPct = day.mins > 0 ? Math.max(6, Math.round((day.mins / weekMax) * 100)) : 2;
+        const breakdown = formatSubjectBreakdownText(day.bySubject);
+        const col = document.createElement('div');
+        col.className = 'flex-1 flex flex-col items-center justify-end gap-1.5 h-full min-w-[28px]';
+        col.title = `${day.key}（${day.wd}）：${day.mins}分${breakdown ? `｜${breakdown}` : ''}`;
+        const barInner = day.mins > 0
+          ? `<div class="w-full flex flex-col-reverse overflow-hidden rounded-[2px]" style="height:${hPct}%;">${buildStackedBarSegmentsHtml(day.bySubject, day.mins)}</div>`
+          : `<div class="w-full rounded-[2px]" style="height:2px;background-color:rgba(148,163,184,0.20);"></div>`;
+        col.innerHTML = `
+          <span class="font-mono text-[10px] ${day.mins > 0 ? (day.isToday ? 'text-gold-light font-semibold' : 'text-cream') : 'text-slate-600'} leading-none">${day.mins > 0 ? `${day.mins}` : ''}</span>
+          <div class="w-full max-w-[34px] h-[112px] flex items-end justify-center rounded-md bg-[#090F1C]/45 border ${day.isToday ? 'border-gold/35' : 'border-gold/10'} p-0.5">
+            ${barInner}
+          </div>
+          <div class="text-center leading-tight">
+            <div class="font-mono text-[9px] ${day.isToday ? 'text-gold-light font-semibold' : 'text-slate-400'}">${day.label}</div>
+            <div class="text-[9px] ${day.isToday ? 'text-gold' : 'text-slate-500'}">${day.wd}</div>
+          </div>
+        `;
+        barWrap.appendChild(col);
+      });
+
+      const monthMax = Math.max(60, Math.ceil(Math.max(...days30.map(x => x.mins), 0) / 30) * 30);
+      document.getElementById('monthly-total-chip').textContent = `合計 ${monthTotal}分`;
+      document.getElementById('monthly-avg-chip').textContent = `平均 ${Math.round(monthTotal / 30)}分`;
+      document.getElementById('monthly-days-val').textContent = `${days30.filter(x => x.mins > 0).length} / 30日`;
+      document.getElementById('monthly-count-val').textContent = `${monthCount}件`;
+      document.getElementById('monthly-top-subject').textContent = findTopSubject(monthSubjectMap);
+
+      const mBarWrap = document.getElementById('monthly-bar-chart');
+      const mDetailEl = document.getElementById('monthly-detail');
+      const mLabelsEl = document.getElementById('monthly-bar-labels');
+      mBarWrap.innerHTML = '';
+      const setMonthlyDetail = (day) => {
+        const breakdown = formatSubjectBreakdownText(day.bySubject);
+        mDetailEl.textContent = `${day.key}（${day.wd}）：${day.mins}分（${day.count}件）${breakdown ? `｜${breakdown}` : ''}`;
+      };
+      days30.forEach(day => {
+        const hPct = day.mins > 0 ? Math.max(8, Math.round((day.mins / monthMax) * 100)) : 3;
+        const breakdown = formatSubjectBreakdownText(day.bySubject);
+        const barBtn = document.createElement('button');
+        barBtn.type = 'button';
+        barBtn.title = `${day.key}（${day.wd}）：${day.mins}分${breakdown ? `｜${breakdown}` : ''}`;
+        barBtn.setAttribute('aria-label', `${day.key} ${day.mins}分`);
+        barBtn.className = 'flex-1 h-full flex items-end justify-center cursor-pointer group focus:outline-none';
+        barBtn.innerHTML = day.mins > 0
+          ? `<span class="w-full flex flex-col-reverse overflow-hidden rounded-[1px] group-hover:opacity-80 transition-opacity" style="height:${hPct}%;">${buildStackedBarSegmentsHtml(day.bySubject, day.mins)}</span>`
+          : `<span class="block w-full rounded-[1px]" style="height:2px;background-color:rgba(148,163,184,0.18);"></span>`;
+        barBtn.addEventListener('pointerenter', () => setMonthlyDetail(day));
+        barBtn.addEventListener('click', () => setMonthlyDetail(day));
+        mBarWrap.appendChild(barBtn);
+      });
+      mLabelsEl.innerHTML = `<span>${days30[0].label}</span><span>${days30[14].label}</span><span class="text-gold-light font-semibold">今日</span>`;
+      setMonthlyDetail(days30[days30.length - 1]);
+    }
+
+    /* ==================== MASTER RENDER ==================== */
+    function renderAll() {
+      const stats = getStats();
+      syncTagButtons();
+      syncSoundToggleUI();
+
+      document.getElementById('timer-today-done').textContent = stats.todayMins;
+      document.getElementById('timer-today-goal').textContent = state.dailyGoal;
+
+      document.getElementById('log-kpi-mins').textContent = `${stats.totalMins}分`;
+      document.getElementById('log-kpi-count').textContent = `${stats.logCount}回`;
+      document.getElementById('log-kpi-streak').textContent = `${stats.currentStreak}日連続`;
+      document.getElementById('log-kpi-streak-sub').textContent = `最長記録: ${stats.longestStreak}日 / 記録日数: ${stats.loggedDays}日`;
+
+      const tbody = document.getElementById('log-tbody');
+      tbody.innerHTML = '';
+      if (state.logs.length === 0) {
+        const emptyTr = document.createElement('tr');
+        emptyTr.innerHTML = `<td colspan="5" class="py-8 text-center text-slate-400 text-xs">まだ学習記録がありません。タイマーを完了して記録してみましょう。</td>`;
+        tbody.appendChild(emptyTr);
+      } else {
+        [...state.logs].reverse().forEach(l => {
+          const st = SUBJECT_STYLES[l.tag] || SUBJECT_STYLES['その他'];
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-gold/5 transition';
+          tr.innerHTML = `
+            <td class="py-3 px-3 font-mono text-slate-300 whitespace-nowrap">${escapeHtml(l.date)} <span class="text-slate-500">${escapeHtml(l.time || '')}</span></td>
+            <td class="py-3 px-3"><span class="px-2.5 py-0.5 rounded-full border text-[10px] font-semibold" style="background:${st.bg};border-color:${st.border};color:${st.text};">${escapeHtml(l.tag)}</span></td>
+            <td class="py-3 px-3 text-cream hidden sm:table-cell">${escapeHtml(l.memo)}</td>
+            <td class="py-3 px-3 text-right font-mono text-white font-semibold">${Number(l.minutes)}分</td>
+            <td class="py-3 px-2 text-center">
+              <button type="button" data-del-id="${escapeHtml(l.id)}" aria-label="この記録を削除" class="btn-del-log p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/15 transition cursor-pointer">${TRASH_SVG}</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+        tbody.querySelectorAll('.btn-del-log').forEach(btn => {
+          btn.addEventListener('click', () => openDeleteConfirmModal(btn.dataset.delId));
+        });
+      }
+
+      renderWeeklyAndMonthlySummary();
+
+      const subjectTotals = {};
+      SUBJECT_ORDER.forEach(k => { subjectTotals[k] = 0; });
+      state.logs.forEach(l => {
+        const key = SUBJECT_STYLES[l.tag] ? l.tag : 'その他';
+        subjectTotals[key] += Number(l.minutes || 0);
+      });
+
+      document.getElementById('chart-total-label').textContent = `合計 ${stats.totalMins}分`;
+      document.getElementById('donut-center-mins').textContent = `${stats.totalMins}m`;
+
+      const svg = document.getElementById('subject-donut-svg');
+      const radius = 72;
+      const circumference = 2 * Math.PI * radius;
+      let svgHtml = `<circle cx="100" cy="100" r="${radius}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="24" />`;
+      let offset = 0;
+
+      const legend = document.getElementById('subject-chart-legend');
+      legend.innerHTML = '';
+      SUBJECT_ORDER.forEach(tag => {
+        const mins = subjectTotals[tag];
+        const st = SUBJECT_STYLES[tag];
+        const pct = stats.totalMins > 0 ? Math.round((mins / stats.totalMins) * 100) : 0;
+
+        if (mins > 0 && stats.totalMins > 0) {
+          const segLen = (mins / stats.totalMins) * circumference;
+          svgHtml += `<circle cx="100" cy="100" r="${radius}" fill="none" stroke="${st.hex}" stroke-width="24" stroke-dasharray="${segLen} ${circumference - segLen}" stroke-dashoffset="${-offset}" />`;
+          offset += segLen;
+        }
+
+        const item = document.createElement('div');
+        item.className = 'flex items-center justify-between gap-2 text-xs';
+        item.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-3 h-3 rounded-full shrink-0" style="background-color:${st.hex};"></span>
+            <span class="text-cream font-medium truncate">${tag}</span>
+          </div>
+          <span class="font-mono text-slate-300 shrink-0 tabular-nums">${mins}m <span class="text-gold-light">(${pct}%)</span></span>
+        `;
+        legend.appendChild(item);
+      });
+      svg.innerHTML = svgHtml;
+
+      checkAndRenderBadges(stats);
+    }
+
+    /* ==================== DELETE LOG MODAL ==================== */
+    let pendingDeleteId = null;
+
+    function openDeleteConfirmModal(logId) {
+      const target = state.logs.find(l => String(l.id) === String(logId));
+      if (!target) return;
+      pendingDeleteId = target.id;
+      document.getElementById('delete-confirm-detail').innerHTML = `
+        <div class="flex items-center justify-between font-mono text-[11px] text-gold-light">
+          <span>${escapeHtml(target.date)} ${escapeHtml(target.time || '')}</span>
+          <span>${escapeHtml(target.tag)} · ${Number(target.minutes)}分</span>
+        </div>
+        <p class="text-cream text-xs">${escapeHtml(target.memo || '（メモなし）')}</p>
+      `;
+      const modal = document.getElementById('delete-confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDeleteConfirmModal() {
+      pendingDeleteId = null;
+      const modal = document.getElementById('delete-confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('btn-delete-cancel').addEventListener('click', closeDeleteConfirmModal);
+    document.getElementById('delete-confirm-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'delete-confirm-modal') closeDeleteConfirmModal();
+    });
+    document.getElementById('btn-delete-confirm').addEventListener('click', () => {
+      if (pendingDeleteId === null) return;
+      state.logs = state.logs.filter(l => String(l.id) !== String(pendingDeleteId));
+      const newStats = getStats();
+      state.unlockedBadges = ACHIEVEMENTS.filter(b => b.check(newStats)).map(b => b.id);
+      closeDeleteConfirmModal();
+      persistState();
+      renderAll();
+      showToast('学習記録を削除しました');
+    });
+
+    /* ==================== TOAST & TABS ==================== */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function switchTab(tabName) {
+      if (!VALID_TABS.includes(tabName)) tabName = 'timer';
+      state.activeTab = tabName;
+      persistState();
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
+      document.getElementById(`view-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        if (btn.closest('aside')) {
+          btn.className = `nav-btn ${active ? 'nav-active' : 'nav-inactive'} w-full px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-sm font-medium transition cursor-pointer`;
+        } else {
+          btn.className = `nav-btn flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl cursor-pointer ${active ? 'text-gold-light bg-gold/10' : 'text-slate-400'}`;
+        }
+      });
+    }
+
+    /* ==================== TIMER ENGINE (ZERO-JITTER ICON/LABEL SWAP) ==================== */
+    function updateStartButtonIcon(isRunning) {
+      const pathMarkup = isRunning ? PAUSE_SVG_INNER : PLAY_SVG_INNER;
+      ['btn-timer-start-svg', 'btn-fs-start-svg'].forEach(id => {
+        const svg = document.getElementById(id);
+        if (svg && svg.dataset.state !== (isRunning ? 'pause' : 'play')) {
+          svg.innerHTML = pathMarkup;
+          svg.dataset.state = isRunning ? 'pause' : 'play';
+        }
+      });
+    }
+
+    function formatTimeMMSS(sec) {
+      const s = Math.max(0, Math.ceil(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const txt = formatTimeMMSS(state.remainingSeconds);
+      const frac = state.totalSeconds > 0 ? Math.max(0, Math.min(1, state.remainingSeconds / state.totalSeconds)) : 1;
+      const offset = RING_CIRC * (1 - frac);
+      const mins = Math.max(1, Math.round(state.totalSeconds / 60));
+      const distTxt = `+${mins}分`;
+
+      document.getElementById('timer-display').textContent = txt;
+      document.getElementById('chrono-ring').style.strokeDashoffset = offset;
+      document.getElementById('timer-distance-preview').textContent = distTxt;
+
+      document.getElementById('fs-timer-display').textContent = txt;
+      document.getElementById('fs-chrono-ring').style.strokeDashoffset = offset;
+      document.getElementById('fs-timer-distance').textContent = distTxt;
+
+      updateStartButtonIcon(state.isRunning);
+    }
+
+    function syncPresetButtons() {
+      document.querySelectorAll('.preset-btn').forEach(b => {
+        const active = b.dataset.mode === state.mode;
+        b.className = active
+          ? 'preset-btn px-4 py-2 rounded-lg text-xs font-semibold tracking-wider bg-gold/25 text-gold-light border border-gold/60 transition cursor-pointer'
+          : 'preset-btn px-4 py-2 rounded-lg text-xs font-medium tracking-wider text-slate-300 hover:text-gold-light transition cursor-pointer';
+      });
+    }
+
+    function setTimerPreset(mode) {
+      stopTimerLoop();
+      state.mode = String(mode);
+      setControlsDisabled(false);
+      syncPresetButtons();
+
+      const mins = Number(mode) || 25;
+      state.totalSeconds = mins * 60;
+      state.remainingSeconds = state.totalSeconds;
+      document.getElementById('timer-slider').value = Math.min(120, Math.max(5, mins));
+      document.getElementById('slider-label').textContent = `${mins}分`;
+
+      document.getElementById('timer-status-badge').textContent = 'Standby';
+      document.getElementById('btn-timer-start-label').textContent = '開始する';
+      document.getElementById('fs-timer-status').textContent = 'Standby';
+      document.getElementById('btn-fs-start-label').textContent = '開始する';
+      updateStartButtonIcon(false);
+      persistState();
+      updateTimerUI();
+    }
+
+    function stopTimerLoop() {
+      if (state.rafId !== null) {
+        cancelAnimationFrame(state.rafId);
+        state.rafId = null;
+      }
+      state.isRunning = false;
+    }
+
+    function toggleTimer() {
+      getAudioCtx();
+
+      if (state.isRunning) {
+        stopTimerLoop();
+        setControlsDisabled(false);
+        document.getElementById('timer-status-badge').textContent = 'Paused';
+        document.getElementById('btn-timer-start-label').textContent = '再開する';
+        document.getElementById('fs-timer-status').textContent = 'Paused';
+        document.getElementById('btn-fs-start-label').textContent = '再開する';
+        updateStartButtonIcon(false);
+        return;
+      }
+
+      if (state.remainingSeconds <= 0) state.remainingSeconds = state.totalSeconds;
+      state.isRunning = true;
+      state.endTimeMs = Date.now() + state.remainingSeconds * 1000;
+      setControlsDisabled(true);
+
+      document.getElementById('timer-status-badge').textContent = 'In Session';
+      document.getElementById('btn-timer-start-label').textContent = '一時停止';
+      document.getElementById('fs-timer-status').textContent = 'In Session';
+      document.getElementById('btn-fs-start-label').textContent = '一時停止';
+      updateStartButtonIcon(true);
+
+      const tick = () => {
+        if (!state.isRunning) return;
+        const left = (state.endTimeMs - Date.now()) / 1000;
+        if (left <= 0) {
+          state.remainingSeconds = 0;
+          updateTimerUI();
+          completeSession();
+          return;
+        }
+        state.remainingSeconds = left;
+        updateTimerUI();
+        state.rafId = requestAnimationFrame(tick);
+      };
+      state.rafId = requestAnimationFrame(tick);
+    }
+
+    function resetTimer() {
+      stopTimerLoop();
+      setControlsDisabled(false);
+      state.remainingSeconds = state.totalSeconds;
+      document.getElementById('timer-status-badge').textContent = 'Standby';
+      document.getElementById('btn-timer-start-label').textContent = '開始する';
+      document.getElementById('fs-timer-status').textContent = 'Standby';
+      document.getElementById('btn-fs-start-label').textContent = '開始する';
+      updateStartButtonIcon(false);
+      updateTimerUI();
+    }
+
+    function completeSession() {
+      stopTimerLoop();
+      setControlsDisabled(false);
+      playCompletionBell();
+      if (isTimerFullscreen) exitTimerFullscreen();
+
+      const memoEl = document.getElementById('timer-memo');
+      const earnedMins = Math.max(1, Math.round(state.totalSeconds / 60));
+
+      state.logs.push({
+        id: Date.now(),
+        date: todayDot(),
+        time: timeNow(),
+        tag: state.selectedTag,
+        memo: memoEl.value.trim() || '集中セッション完了',
+        minutes: earnedMins,
+      });
+      memoEl.value = '';
+
+      state.remainingSeconds = state.totalSeconds;
+      document.getElementById('timer-status-badge').textContent = 'Completed';
+      document.getElementById('btn-timer-start-label').textContent = '開始する';
+      document.getElementById('fs-timer-status').textContent = 'Completed';
+      document.getElementById('btn-fs-start-label').textContent = '開始する';
+      updateTimerUI();
+
+      persistState();
+      renderAll();
+      showToast(`学習記録を追加しました（+${earnedMins}分）`);
+    }
+
+    /* ==================== FULLSCREEN FOCUS MODE (CLOCK + OPEN-METEO WEATHER) ==================== */
+    let isTimerFullscreen = false;
+    let fsClockInterval = null;
+    let weatherLoaded = false;
+
+    function updateFsClock() {
+      const now = new Date();
+      document.getElementById('fs-clock-time').textContent =
+        `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+      document.getElementById('fs-clock-date').textContent =
+        `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日（${WEEKDAYS[now.getDay()]}）`;
+    }
+
+    function renderWeatherIcon(code) {
+      const wrap = document.getElementById('fs-weather-icon-wrap');
+      if (!wrap) return;
+      let color = 'text-gold-light';
+      let body = '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>';
+      if (code === 0) {
+        color = 'text-amber-300';
+        body = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>';
+      } else if ([1, 2].includes(code)) {
+        color = 'text-gold-light';
+        body = '<path d="M12 2v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="M20 12h2"></path><path d="m19.07 4.93-1.41 1.41"></path><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"></path><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"></path>';
+      } else if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code)) {
+        color = 'text-sky-400';
+        body = '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path><path d="M16 14v6"></path><path d="M8 14v6"></path><path d="M12 16v6"></path>';
+      } else if ([71, 73, 75, 77, 85, 86].includes(code)) {
+        color = 'text-cyan-200';
+        body = '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path><path d="M8 15h.01"></path><path d="M8 19h.01"></path><path d="M12 17h.01"></path><path d="M12 21h.01"></path><path d="M16 15h.01"></path><path d="M16 19h.01"></path>';
+      } else if ([95, 96, 99].includes(code)) {
+        color = 'text-yellow-300';
+        body = '<path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973"></path><path d="m13 12-3 5h4l-3 5"></path>';
+      } else if (code === 3 || [45, 48].includes(code)) {
+        color = 'text-slate-300';
+      }
+      wrap.innerHTML = `<svg class="w-14 h-14 ${color}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+    }
+
+    async function fetchLocalWeather() {
+      const tempEl = document.getElementById('fs-weather-temp');
+      const subEl = document.getElementById('fs-weather-sub');
+      const fetchByCoords = async (lat, lon) => {
+        try {
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code&timezone=auto`;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error('weather fetch failed');
+          const data = await res.json();
+          const cur = data.current;
+          renderWeatherIcon(cur.weather_code);
+          tempEl.textContent = `${Math.round(cur.temperature_2m)}°C`;
+          subEl.textContent = `湿度 ${Math.round(cur.relative_humidity_2m)}%`;
+          weatherLoaded = true;
+        } catch (_e) {
+          tempEl.textContent = '--°C';
+          subEl.textContent = '取得不可';
+        }
+      };
+
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => fetchByCoords(pos.coords.latitude, pos.coords.longitude),
+          () => fetchByCoords(34.39, 132.46),
+          { timeout: 4000 }
+        );
+      } else {
+        fetchByCoords(34.39, 132.46);
+      }
+    }
+
+    function enterTimerFullscreen() {
+      isTimerFullscreen = true;
+      document.body.classList.add('is-fs-active');
+      document.getElementById('fs-bg-a').classList.remove('hidden');
+      const overlay = document.getElementById('timer-fs-overlay');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      syncTagButtons();
+      updateTimerUI();
+      updateFsClock();
+      clearInterval(fsClockInterval);
+      fsClockInterval = setInterval(updateFsClock, 1000);
+      if (!weatherLoaded) fetchLocalWeather();
+    }
+
+    function exitTimerFullscreen() {
+      isTimerFullscreen = false;
+      document.body.classList.remove('is-fs-active');
+      document.getElementById('fs-bg-a').classList.add('hidden');
+      const overlay = document.getElementById('timer-fs-overlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+      clearInterval(fsClockInterval);
+    }
+
+    /* ==================== AMBIENT SOUNDSCAPE MIXER (14 CHANNELS) ==================== */
+    const AMBIENT_TRACKS = [
+      { id: 'rain', name: '静かな雨音', sub: 'Rainy Window', weight: 0.45, icon: '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path><path d="M16 14v6"></path><path d="M8 14v6"></path><path d="M12 16v6"></path>', urls: ['https://cdn.jsdelivr.net/gh/remvze/moodist@main/public/sounds/rain/light-rain.mp3', 'https://actions.google.com/sounds/v1/weather/rain_on_roof.ogg'] },
+      { id: 'waves', name: '海の波音', sub: 'Ocean Waves', weight: 0.35, icon: '<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path>', urls: ['https://cdn.jsdelivr.net/gh/remvze/moodist@main/public/sounds/nature/waves.mp3', 'https://actions.google.com/sounds/v1/water/waves_crashing_on_rock_beach.ogg'] },
+      { id: 'wind', name: '森の風音', sub: 'Forest Breeze', weight: 0.40, icon: '<path d="M12 19v-7"></path><path d="M9 22h6"></path><path d="M17.5 12a5.5 5.5 0 1 0-11 0"></path><path d="M7 12l5-9 5 9"></path>', urls: ['https://cdn.jsdelivr.net/gh/remvze/moodist@main/public/sounds/nature/wind-in-trees.mp3', 'https://actions.google.com/sounds/v1/weather/wind_howling.ogg'] },
+      { id: 'fire', name: '暖炉・焚き火', sub: 'Warm Fireplace', weight: 0.65, icon: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>', urls: ['https://cdn.jsdelivr.net/gh/remvze/moodist@main/public/sounds/nature/campfire.mp3', 'https://actions.google.com/sounds/v1/ambiences/fireplace.ogg'] },
+      { id: 'city', name: '夜の街並み', sub: 'Night Ambience', weight: 0.35, icon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>', urls: ['https://cdn.jsdelivr.net/gh/remvze/moodist@main/public/sounds/places/night-village.mp3', 'https://actions.google.com/sounds/v1/ambiences/city_traffic.ogg'] },
+      { id: 'library', name: '図書館の静寂', sub: 'Soft White Noise', weight: 0.25, icon: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>', urls: ['https://cdn.jsdelivr.net/gh/remvze/moodist@main/public/sounds/places/library.mp3'] },
+      { id: 'stream', name: '小川のせせらぎ', sub: 'Forest Brook', weight: 0.45, icon: '<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"></path><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"></path>', urls: ['https://cdn.jsdelivr.net/gh/remvze/moodist@main/public/sounds/nature/river.mp3', 'https://actions.google.com/sounds/v1/water/stream_water_flowing.ogg'] },
+      { id: 'crickets', name: '夜の虫の声', sub: 'Autumn Night', weight: 0.35, icon: '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path>', urls: ['https://cdn.jsdelivr.net/gh/remvze/moodist@main/public/sounds/animals/crickets.mp3', 'https://actions.google.com/sounds/v1/animals/crickets_chirping.ogg'] },
+      { id: 'cafe', name: 'カフェのざわめき', sub: 'Cafe Ambience', weight: 0.30, icon: '<path d="M17 8h1a4 4 0 1 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path><line x1="6" x2="6" y1="2" y2="4"></line><line x1="10" x2="10" y1="2" y2="4"></line><line x1="14" x2="14" y1="2" y2="4"></line>', urls: ['https://cdn.jsdelivr.net/gh/remvze/moodist@main/public/sounds/places/cafe.mp3', 'https://actions.google.com/sounds/v1/ambiences/coffee_shop.ogg'] },
+      { id: 'snow', name: '静かな降雪・冬の夜', sub: 'Quiet Snowfall', weight: 0.30, icon: '<line x1="2" x2="22" y1="12" y2="12"></line><line x1="12" x2="12" y1="2" y2="22"></line><path d="m20 16-4-4 4-4"></path><path d="m4 8 4 4-4 4"></path><path d="m16 4-4 4-4-4"></path><path d="m8 20 4-4 4 4"></path>', urls: ['https://cdn.jsdelivr.net/gh/remvze/moodist@main/public/sounds/nature/walk-in-snow.mp3'] },
+      { id: 'roof-rain', name: '雨の屋根・庇', sub: 'Rain on Roof', weight: 0.40, icon: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline>', urls: ['https://cdn.jsdelivr.net/gh/remvze/moodist@main/public/sounds/rain/rain-on-roof.mp3', 'https://actions.google.com/sounds/v1/weather/rain_on_roof.ogg'] },
+      { id: 'thunder', name: '遠くの雷鳴', sub: 'Distant Thunder', weight: 0.40, icon: '<path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973"></path><path d="m13 12-3 5h4l-3 5"></path>', urls: ['https://cdn.jsdelivr.net/gh/remvze/moodist@main/public/sounds/rain/thunder.mp3', 'https://actions.google.com/sounds/v1/weather/distant_thunder.ogg'] },
+      { id: 'clock', name: '古時計の秒針', sub: 'Antique Clock', weight: 0.35, icon: '<circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>', urls: ['https://cdn.jsdelivr.net/gh/remvze/moodist@main/public/sounds/things/clock.mp3', 'https://actions.google.com/sounds/v1/household/clock_ticking.ogg'] },
+      { id: 'train', name: '静かな夜汽車', sub: 'Night Train', weight: 0.40, icon: '<rect width="16" height="16" x="4" y="3" rx="2"></rect><path d="M4 11h16"></path><path d="M12 3v8"></path><path d="m8 19-2 3"></path><path d="m18 22-2-3"></path><path d="M8 15h0"></path><path d="M16 15h0"></path>', urls: ['https://cdn.jsdelivr.net/gh/remvze/moodist@main/public/sounds/transport/train.mp3', 'https://actions.google.com/sounds/v1/transportation/train_passing_by.ogg'] },
+    ];
+
+    const ambientGrid = document.getElementById('ambient-grid');
+    AMBIENT_TRACKS.forEach(t => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.sound = t.id;
+      btn.className = 'ambient-btn text-left p-5 rounded-2xl bg-[#090F1C]/75 border border-gold/25 hover:border-gold/55 transition cursor-pointer flex items-center justify-between gap-4';
+      btn.innerHTML = `
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl border border-gold/35 bg-gold/10 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-gold-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${t.icon}</svg>
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-cream">${t.name}</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">${t.sub}</p>
+          </div>
+        </div>
+        <span class="ambient-indicator font-mono text-[10px] px-2.5 py-1 rounded-full border border-slate-600 text-slate-400">OFF</span>
+      `;
+      ambientGrid.appendChild(btn);
+    });
+
+    const ambientPlayers = {};
+    const ambientFadeTimers = {};
+    let ambientVolume = 0.5;
+
+    function fadeAudioVolume(id, player, targetVol, durationMs, onDone) {
+      if (ambientFadeTimers[id]) {
+        clearInterval(ambientFadeTimers[id]);
+        ambientFadeTimers[id] = null;
+      }
+      const startVol = Number.isFinite(player.volume) ? player.volume : 0;
+      const steps = Math.max(1, Math.round(durationMs / 40));
+      let step = 0;
+      ambientFadeTimers[id] = setInterval(() => {
+        step += 1;
+        const progress = Math.min(1, step / steps);
+        const vol = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * progress));
+        player.volume = vol;
+        try {
+          if (player.audio) player.audio.volume = vol;
+        } catch (_e) {}
+        if (progress >= 1) {
+          clearInterval(ambientFadeTimers[id]);
+          ambientFadeTimers[id] = null;
+          if (typeof onDone === 'function') onDone();
+        }
+      }, 40);
+    }
+
+    function startAmbientSound(id) {
+      const track = AMBIENT_TRACKS.find(t => t.id === id);
+      if (!track) return;
+
+      const player = {
+        id,
+        audio: null,
+        urlIndex: 0,
+        volume: 0,
+        active: true,
+        stop: () => {
+          if (player.audio) {
+            try {
+              player.audio.pause();
+              player.audio.removeAttribute('src');
+              player.audio.load();
+            } catch (_e) {}
+            player.audio = null;
+          }
+        },
+      };
+
+      const tryNextUrl = () => {
+        if (!player.active) return;
+        if (player.urlIndex >= track.urls.length) {
+          player.active = false;
+          delete ambientPlayers[id];
+          updateAmbientStatusUI();
+          showToast(`「${track.name}」の音源を読み込めませんでした`);
+          return;
+        }
+
+        const srcUrl = track.urls[player.urlIndex++];
+        const audio = new Audio();
+        audio.crossOrigin = 'anonymous';
+        audio.loop = true;
+        audio.preload = 'auto';
+        audio.volume = 0;
+
+        let settled = false;
+        const onFail = () => {
+          if (settled) return;
+          settled = true;
+          try { audio.pause(); } catch (_e) {}
+          tryNextUrl();
+        };
+
+        const timeoutId = setTimeout(() => {
+          if (!settled && audio.readyState < 2) onFail();
+        }, 5000);
+
+        audio.addEventListener('error', onFail, { once: true });
+        audio.addEventListener('canplay', () => {
+          clearTimeout(timeoutId);
+          if (settled || !player.active) return;
+          settled = true;
+          player.audio = audio;
+          const targetVol = Math.max(0, Math.min(1, ambientVolume * track.weight));
+          audio.play().then(() => {
+            fadeAudioVolume(id, player, targetVol, 450);
+          }).catch(onFail);
+        }, { once: true });
+
+        audio.src = srcUrl;
+        audio.load();
+      };
+
+      ambientPlayers[id] = player;
+      updateAmbientStatusUI();
+      tryNextUrl();
+    }
+
+    function stopAmbientSound(id) {
+      const player = ambientPlayers[id];
+      if (!player) return;
+      player.active = false;
+      fadeAudioVolume(id, player, 0, 220, () => {
+        if (!player.active && ambientPlayers[id] === player) {
+          player.stop();
+          delete ambientPlayers[id];
+        }
+      });
+      updateAmbientStatusUI();
+    }
+
+    function updateAmbientStatusUI() {
+      const activeIds = Object.keys(ambientPlayers).filter(id => ambientPlayers[id] && ambientPlayers[id].active);
+      document.getElementById('ambient-status-label').textContent = activeIds.length > 0 ? `再生中 (${activeIds.length})` : '停止中';
+
+      document.querySelectorAll('.ambient-btn').forEach(btn => {
+        const isActive = activeIds.includes(btn.dataset.sound);
+        const ind = btn.querySelector('.ambient-indicator');
+        btn.classList.toggle('border-gold/75', isActive);
+        btn.classList.toggle('bg-gold/10', isActive);
+        if (ind) {
+          ind.textContent = isActive ? 'ON' : 'OFF';
+          ind.className = isActive
+            ? 'ambient-indicator font-mono text-[10px] px-2.5 py-1 rounded-full border border-gold/60 bg-gold/20 text-gold-light'
+            : 'ambient-indicator font-mono text-[10px] px-2.5 py-1 rounded-full border border-slate-600 text-slate-400';
+        }
+      });
+    }
+
+    /* ==================== EVENT BINDINGS ==================== */
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => setTimerPreset(btn.dataset.mode));
+    });
+
+    document.getElementById('timer-slider').addEventListener('input', (e) => {
+      if (state.isRunning) return;
+      const mins = Number(e.target.value);
+      stopTimerLoop();
+      state.mode = String(mins);
+      state.totalSeconds = mins * 60;
+      state.remainingSeconds = state.totalSeconds;
+      document.getElementById('slider-label').textContent = `${mins}分`;
+      document.getElementById('timer-status-badge').textContent = 'Standby';
+      document.getElementById('btn-timer-start-label').textContent = '開始する';
+      document.getElementById('fs-timer-status').textContent = 'Standby';
+      document.getElementById('btn-fs-start-label').textContent = '開始する';
+      syncPresetButtons();
+      persistState();
+      updateTimerUI();
+    });
+    /* Sticky Note Auto-save, Character Count & Clear */
+    const stickyNoteEl = document.getElementById('sidebar-sticky-note');
+    const stickyCountEl = document.getElementById('sticky-note-count');
+    const stickyClearBtn = document.getElementById('btn-sticky-clear');
+    const stickySaveIndicator = document.getElementById('sticky-save-indicator');
+    let stickySaveTimer = null;
+
+    function updateStickyMeta() {
+      if (!stickyNoteEl) return;
+      const len = stickyNoteEl.value.length;
+      if (stickyCountEl) stickyCountEl.textContent = `${len}文字`;
+      if (stickyClearBtn) stickyClearBtn.classList.toggle('hidden', len === 0);
+    }
+
+    if (stickyNoteEl) {
+      try { stickyNoteEl.value = localStorage.getItem(STICKY_NOTE_KEY) || ''; } catch (_e) {}
+      updateStickyMeta();
+
+      stickyNoteEl.addEventListener('input', () => {
+        updateStickyMeta();
+        if (stickySaveIndicator) {
+          stickySaveIndicator.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-300 inline-block"></span><span>保存中...</span>';
+        }
+        clearTimeout(stickySaveTimer);
+        stickySaveTimer = setTimeout(() => {
+          try { localStorage.setItem(STICKY_NOTE_KEY, stickyNoteEl.value); } catch (_e) {}
+          if (stickySaveIndicator) {
+            stickySaveIndicator.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400/80 inline-block"></span><span>自動保存済み</span>';
+          }
+        }, 300);
+      });
+    }
+
+    if (stickyClearBtn && stickyNoteEl) {
+      stickyClearBtn.addEventListener('click', () => {
+        stickyNoteEl.value = '';
+        try { localStorage.setItem(STICKY_NOTE_KEY, ''); } catch (_e) {}
+        updateStickyMeta();
+        if (stickySaveIndicator) {
+          stickySaveIndicator.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400/80 inline-block"></span><span>自動保存</span>';
+        }
+        stickyNoteEl.focus();
+        showToast('付箋メモをクリアしました');
+      });
+    }
+
+    /* Ambient Mixer Controls */
+    document.querySelectorAll('.ambient-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.sound;
+        if (ambientPlayers[id] && ambientPlayers[id].active) {
+          stopAmbientSound(id);
+        } else {
+          startAmbientSound(id);
+        }
+      });
+    });
+
+    document.getElementById('ambient-volume').addEventListener('input', (e) => {
+      const val = Number(e.target.value);
+      ambientVolume = val / 100;
+      document.getElementById('ambient-volume-label').textContent = `${val}%`;
+      Object.keys(ambientPlayers).forEach(id => {
+        const player = ambientPlayers[id];
+        const track = AMBIENT_TRACKS.find(t => t.id === id);
+        if (player && track && player.active) {
+          const vol = Math.max(0, Math.min(1, ambientVolume * track.weight));
+          player.volume = vol;
+          try {
+            if (player.audio) player.audio.volume = vol;
+          } catch (_e) {}
+        }
+      });
+    });
+
+    document.getElementById('btn-ambient-stop-all').addEventListener('click', () => {
+      Object.keys(ambientPlayers).forEach(id => {
+        if (ambientPlayers[id] && ambientPlayers[id].active) stopAmbientSound(id);
+      });
+      updateAmbientStatusUI();
+    });
+
+    /* UI Scale (Settings Tab) Controls */
+    document.querySelectorAll('.scale-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyUiScale(Number(btn.dataset.scalePreset));
+        persistState();
+      });
+    });
+
+    document.getElementById('ui-scale-slider').addEventListener('input', (e) => {
+      applyUiScale(Number(e.target.value));
+      persistState();
+    });
+
+    document.getElementById('btn-ui-scale-reset').addEventListener('click', () => {
+      applyUiScale(100);
+      persistState();
+      showToast('画面表示サイズを標準 (100%) に戻しました');
+    });
+
+    /* ==================== INITIALIZATION ==================== */
+    const initMins = Math.max(5, Math.min(120, Math.round(state.totalSeconds / 60)));
+    document.getElementById('slider-label').textContent = `${initMins}分`;
+    document.getElementById('timer-slider').value = initMins;
+    syncPresetButtons();
+    updateTimerUI();
+    applyUiScale(state.uiScale);
+    switchTab(state.activeTab || 'timer');
+    renderAll();
+    updateStorageStatusChip();
+    hydrateFromIDBIfNeeded();
+  </script>
+</body>
+</html>
